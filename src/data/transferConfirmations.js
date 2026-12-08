@@ -15,6 +15,10 @@
  * zhichao-wang-source.pdf — 672 (2).pdf
  * (Nazar Hussain → Zhichao Wang, −672 EUR).
  * Private copy: scratch/private-reference/672_2_PRIVATE.pdf.
+ *
+ * abdel-rodriguez-marquez-source.pdf — 873.pdf
+ * (Umer Draz Afzal → Abdel Rodriguez Marquez, −873 EUR).
+ * Private copy: scratch/private-reference/873_PRIVATE.pdf.
  */
 export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-transfer-jose-antonio-maldonado': '/confirmations/lucas-confirmation.pdf',
@@ -22,6 +26,7 @@ export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-demo-viktor-cherniavskyi': '/confirmations/viktor-cherniavskyi-source.pdf',
   'tx-import-muhammad-shahan-afzal-khan': '/confirmations/rita-kneisel-shahan-confirmation.pdf',
   'tx-import-zhichao-wang-672': '/confirmations/zhichao-wang-source.pdf',
+  'tx-import-abdel-rodriguez-marquez-873': '/confirmations/abdel-rodriguez-marquez-source.pdf',
 }
 
 export function getTransferConfirmationPdfPath(transactionId) {

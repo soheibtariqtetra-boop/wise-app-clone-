@@ -10,6 +10,48 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source file: 873.pdf
+   * Local private copy: scratch/private-reference/873_PRIVATE.pdf
+   * Sender Umer Draz Afzal → Abdel Rodriguez Marquez, −873 EUR.
+   * Note: PDF prints BST on December 08 (UK winter is GMT) — flag timezone discrepancy.
+   * PDF also prints "Umar Draz Afzal" on Amount paid / Paid out from Name.
+   */
+  'import-873-umer-abdel-873': {
+    verified: false,
+    sourceFileName: '873.pdf',
+    privateStoragePath: 'scratch/private-reference/873_PRIVATE.pdf',
+    publicConfirmationPath: 'public/confirmations/abdel-rodriguez-marquez-source.pdf',
+    linkedTransactionId: 'tx-import-abdel-rodriguez-marquez-873',
+    extracted: {
+      senderName: 'Umer Draz Afzal',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Abdel Rodriguez Marquez',
+      amountMajor: 873.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 08, 2026 06:10:58 BST',
+      fundedAtSource: 'December 08, 2026 06:16:25 BST',
+      paidOutAtSource: 'December 08, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2418285688',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'UMER DRAZ AFZAL',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Umar Draz Afzal',
+      recipientBankName: 'REVOLUT BANK UAB',
+      recipientIban: 'ES43 1583 0001 1690 6157 5277',
+      recipientBic: 'REVOESM2XXX',
+    },
+  },
+
+  /**
    * Source file: 672 (2).pdf
    * Local private copy: scratch/private-reference/672_2_PRIVATE.pdf
    * Sender Nazar Hussain → Zhichao Wang, −672 EUR.

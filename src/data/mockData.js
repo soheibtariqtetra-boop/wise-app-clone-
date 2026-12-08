@@ -13,6 +13,7 @@ import {
   sampleAccountIdentity,
   authorizedReceivingEurAccount,
 } from './sampleAccountIdentity.js'
+import { eurInteractiveTestTransaction as abdelRodriguezMarquezImportTransfer } from './eurInteractiveTestTransaction.js'
 
 export { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAccountIdentity.js'
 
@@ -301,7 +302,7 @@ export const muhammadShahanAfzalKhanImportTransfer = {
 
 // Demo/sample outgoing (−1,013 EUR). Synthetic recipient display: OLIVER BENNETT.
 // Do not rewrite PDF sender or bank identifiers. Not posted to active sample ledger.
-// Internal id/PDF key unchanged. Profile account holder (Zain UL Abideen) is separate.
+// Internal id/PDF key unchanged. Profile account holder (Umer Draz Afzal) is separate.
 export const viktorCherniavskyiDemoTransfer = {
   "id": "tx-demo-viktor-cherniavskyi",
   "type": "transfer",
@@ -429,6 +430,12 @@ export const horizonBusinessOutgoing = {
 
 // Full transaction history grouped by date
 export const mockFullTransactions = [
+  {
+    "dateGroup": "Tuesday, December 08",
+    "transactions": [
+      abdelRodriguezMarquezImportTransfer
+    ]
+  },
   {
     "dateGroup": "Tuesday, November 24",
     "transactions": [
