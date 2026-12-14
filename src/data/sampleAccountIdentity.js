@@ -5,11 +5,9 @@
  * AccountDetailsEURScreen03 Name, AccountBalanceEURScreen01 (via mockEurAccount),
  * GBP account Name.
  *
- * Prototype identity from 873.pdf "Your details": Umer Draz Afzal.
- * EUR receiving banking fields from 873.pdf "Paid out from".
- *
- * Note: PDF also prints "Umar Draz Afzal" on Amount paid / Paid out from Name.
- * Shared prototype identity uses "Your details" spelling: Umer Draz Afzal.
+ * Prototype identity from 3931__2_.pdf "Your details" / "Paid out from":
+ * Umer Draz Afzal (consistent spelling on this source).
+ * EUR receiving banking fields from 3931__2_.pdf "Paid out from".
  */
 
 import { getLoginAvatarInitial } from './authSession.js'
@@ -29,7 +27,7 @@ export function getTwoLetterInitials(fullName) {
 }
 
 /**
- * Prototype test account — Umer Draz Afzal (873.pdf Your details).
+ * Prototype test account — Umer Draz Afzal (3931__2_.pdf).
  */
 export const sampleAccountIdentity = {
   isPrototypeTestAccount: true,
@@ -38,11 +36,11 @@ export const sampleAccountIdentity = {
   profileName: 'UMER DRAZ\nAFZAL',
   handle: '@UmerDrazAfzal',
   // LoginScreen01 UI masking (Figma 15-asterisk pattern)
-  // Email not printed on 873.pdf — keep last authorized login email.
+  // Email not printed on 3931__2_.pdf — keep last authorized login email.
   // humairaamc26@gmail.com → h***************6@gmail.com
   email: 'humairaamc26@gmail.com',
   membershipNumber: 'P101684505',
-  /** Personal postal from 873.pdf Your details address. */
+  /** Personal postal from 3931__2_.pdf Your details address. */
   personalAddressLines: [
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
@@ -55,8 +53,8 @@ sampleAccountIdentity.loginAvatarInitial = getLoginAvatarInitial(sampleAccountId
 
 /**
  * EUR account details for AccountDetailsEURScreen03 / EUR IBAN pill.
- * Banking identifiers from 873.pdf "Paid out from".
- * Holder name follows selected prototype identity (Your details: Umer Draz Afzal).
+ * Banking identifiers from 3931__2_.pdf "Paid out from".
+ * Holder name: Umer Draz Afzal (matches Your details + Paid out from).
  */
 export const authorizedReceivingEurAccount = {
   accountName: sampleAccountIdentity.fullName,
@@ -69,5 +67,5 @@ export const authorizedReceivingEurAccount = {
     'Essex, RM6 6AX',
     'United Kingdom',
   ],
-  sourceDocument: '873.pdf',
+  sourceDocument: '3931__2_.pdf',
 }

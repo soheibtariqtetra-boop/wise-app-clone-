@@ -19,6 +19,10 @@
  * abdel-rodriguez-marquez-source.pdf — 873.pdf
  * (Umer Draz Afzal → Abdel Rodriguez Marquez, −873 EUR).
  * Private copy: scratch/private-reference/873_PRIVATE.pdf.
+ *
+ * rolf-schneider-source.pdf — 3931__2_.pdf
+ * (Umer Draz Afzal → Rolf Schneider, −3,931 EUR).
+ * Private copy: scratch/private-reference/3931_2_PRIVATE.pdf.
  */
 export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-transfer-jose-antonio-maldonado': '/confirmations/lucas-confirmation.pdf',
@@ -27,6 +31,7 @@ export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-import-muhammad-shahan-afzal-khan': '/confirmations/rita-kneisel-shahan-confirmation.pdf',
   'tx-import-zhichao-wang-672': '/confirmations/zhichao-wang-source.pdf',
   'tx-import-abdel-rodriguez-marquez-873': '/confirmations/abdel-rodriguez-marquez-source.pdf',
+  'tx-import-rolf-schneider-3931': '/confirmations/rolf-schneider-source.pdf',
 }
 
 export function getTransferConfirmationPdfPath(transactionId) {

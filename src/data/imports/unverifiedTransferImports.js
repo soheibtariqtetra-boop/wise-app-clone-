@@ -10,6 +10,47 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source file: 3931__2_.pdf
+   * Local private copy: scratch/private-reference/3931_2_PRIVATE.pdf
+   * Sender Umer Draz Afzal → Rolf Schneider, −3,931 EUR.
+   * Note: PDF prints BST on December 14 (UK winter is GMT) — flag timezone discrepancy.
+   */
+  'import-3931-umer-rolf-3931': {
+    verified: false,
+    sourceFileName: '3931__2_.pdf',
+    privateStoragePath: 'scratch/private-reference/3931_2_PRIVATE.pdf',
+    publicConfirmationPath: 'public/confirmations/rolf-schneider-source.pdf',
+    linkedTransactionId: 'tx-import-rolf-schneider-3931',
+    extracted: {
+      senderName: 'Umer Draz Afzal',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Rolf Schneider',
+      amountMajor: 3931.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 14, 2026 03:42:58 BST',
+      fundedAtSource: 'December 14, 2026 03:48:25 BST',
+      paidOutAtSource: 'December 14, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2475852126',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'UMER DRAZ AFZAL',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Umer Draz Afzal',
+      recipientBankName: 'ING DiBa',
+      recipientIban: 'DE41 5001 0517 5442 6284 26',
+      recipientBic: 'INGDDEFFXXX',
+    },
+  },
+
+  /**
    * Source file: 873.pdf
    * Local private copy: scratch/private-reference/873_PRIVATE.pdf
    * Sender Umer Draz Afzal → Abdel Rodriguez Marquez, −873 EUR.

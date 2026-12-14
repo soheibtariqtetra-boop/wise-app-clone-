@@ -6,7 +6,10 @@ import {
   eurStatementTransactions,
   sortStatementTransactions,
 } from '../../data/eurStatementImport'
-import { eurInteractiveTestTransaction } from '../../data/eurInteractiveTestTransaction'
+import {
+  eurInteractiveTestTransaction,
+  abdelRodriguezMarquezImportTransfer,
+} from '../../data/eurInteractiveTestTransaction'
 import { zhichaoWangImportTransfer } from '../../data/mockData'
 
 /* ── Local assets (extracted from Figma nodes 31:454 & 24:144) ── */
@@ -52,10 +55,11 @@ function AccountBalanceEURScreen({ onClose, onSelectTransaction, onOpenDetails }
   const [interestVisible, setInterestVisible] = useState(true)
   const [isScrolled, setIsScrolled]           = useState(false)
   const scrollRef                             = useRef(null)
-  // 40 statement rows (read-only) + interactive UI-test + unverified 672 (2) import.
+  // 40 statement rows (read-only) + Rolf/Abdel imports + unverified 672 (2) import.
   const listTransactions = sortStatementTransactions([
     ...eurStatementTransactions,
     eurInteractiveTestTransaction,
+    abdelRodriguezMarquezImportTransfer,
     zhichaoWangImportTransfer,
   ])
 
