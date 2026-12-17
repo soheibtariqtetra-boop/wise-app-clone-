@@ -10,6 +10,47 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source file: 4476.pdf
+   * Local private copy: scratch/private-reference/4476_PRIVATE.pdf
+   * Sender Umer Draz Afzal → Carolin Christina Schuberth, −4,476 EUR.
+   * Note: PDF prints BST on December 17 (UK winter is GMT) — flag timezone discrepancy.
+   */
+  'import-4476-umer-carolin-4476': {
+    verified: false,
+    sourceFileName: '4476.pdf',
+    privateStoragePath: 'scratch/private-reference/4476_PRIVATE.pdf',
+    publicConfirmationPath: 'public/confirmations/carolin-christina-schuberth-source.pdf',
+    linkedTransactionId: 'tx-import-carolin-christina-schuberth-4476',
+    extracted: {
+      senderName: 'Umer Draz Afzal',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Carolin Christina Schuberth',
+      amountMajor: 4476.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 17, 2026 12:00:58 BST',
+      fundedAtSource: 'December 17, 2026 12:06:25 BST',
+      paidOutAtSource: 'December 17, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2475885156',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'UMER DRAZ AFZAL',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Umer Draz Afzal',
+      recipientBankName: 'HypoVereinsbank',
+      recipientIban: 'DE53 7712 0073 0301 5085 14',
+      recipientBic: 'HYVEDEMM289',
+    },
+  },
+
+  /**
    * Source file: 3931__2_.pdf
    * Local private copy: scratch/private-reference/3931_2_PRIVATE.pdf
    * Sender Umer Draz Afzal → Rolf Schneider, −3,931 EUR.

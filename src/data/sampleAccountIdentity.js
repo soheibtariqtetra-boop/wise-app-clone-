@@ -5,9 +5,9 @@
  * AccountDetailsEURScreen03 Name, AccountBalanceEURScreen01 (via mockEurAccount),
  * GBP account Name.
  *
- * Prototype identity from 3931__2_.pdf "Your details" / "Paid out from":
- * Umer Draz Afzal (consistent spelling on this source).
- * EUR receiving banking fields from 3931__2_.pdf "Paid out from".
+ * Prototype identity from 4476.pdf "Your details" / "Paid out from":
+ * Umer Draz Afzal.
+ * EUR receiving banking fields from 4476.pdf "Paid out from".
  */
 
 import { getLoginAvatarInitial } from './authSession.js'
@@ -27,7 +27,7 @@ export function getTwoLetterInitials(fullName) {
 }
 
 /**
- * Prototype test account — Umer Draz Afzal (3931__2_.pdf).
+ * Prototype test account — Umer Draz Afzal (4476.pdf).
  */
 export const sampleAccountIdentity = {
   isPrototypeTestAccount: true,
@@ -36,11 +36,11 @@ export const sampleAccountIdentity = {
   profileName: 'UMER DRAZ\nAFZAL',
   handle: '@UmerDrazAfzal',
   // LoginScreen01 UI masking (Figma 15-asterisk pattern)
-  // Email not printed on 3931__2_.pdf — keep last authorized login email.
+  // Email not printed on 4476.pdf — keep last authorized login email.
   // humairaamc26@gmail.com → h***************6@gmail.com
   email: 'humairaamc26@gmail.com',
   membershipNumber: 'P101684505',
-  /** Personal postal from 3931__2_.pdf Your details address. */
+  /** Personal postal from 4476.pdf Your details address. */
   personalAddressLines: [
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
@@ -53,7 +53,7 @@ sampleAccountIdentity.loginAvatarInitial = getLoginAvatarInitial(sampleAccountId
 
 /**
  * EUR account details for AccountDetailsEURScreen03 / EUR IBAN pill.
- * Banking identifiers from 3931__2_.pdf "Paid out from".
+ * Banking identifiers from 4476.pdf "Paid out from".
  * Holder name: Umer Draz Afzal (matches Your details + Paid out from).
  */
 export const authorizedReceivingEurAccount = {
@@ -67,5 +67,5 @@ export const authorizedReceivingEurAccount = {
     'Essex, RM6 6AX',
     'United Kingdom',
   ],
-  sourceDocument: '3931__2_.pdf',
+  sourceDocument: '4476.pdf',
 }

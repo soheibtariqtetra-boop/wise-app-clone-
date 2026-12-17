@@ -23,6 +23,10 @@
  * rolf-schneider-source.pdf — 3931__2_.pdf
  * (Umer Draz Afzal → Rolf Schneider, −3,931 EUR).
  * Private copy: scratch/private-reference/3931_2_PRIVATE.pdf.
+ *
+ * carolin-christina-schuberth-source.pdf — 4476.pdf
+ * (Umer Draz Afzal → Carolin Christina Schuberth, −4,476 EUR).
+ * Private copy: scratch/private-reference/4476_PRIVATE.pdf.
  */
 export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-transfer-jose-antonio-maldonado': '/confirmations/lucas-confirmation.pdf',
@@ -32,6 +36,7 @@ export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-import-zhichao-wang-672': '/confirmations/zhichao-wang-source.pdf',
   'tx-import-abdel-rodriguez-marquez-873': '/confirmations/abdel-rodriguez-marquez-source.pdf',
   'tx-import-rolf-schneider-3931': '/confirmations/rolf-schneider-source.pdf',
+  'tx-import-carolin-christina-schuberth-4476': '/confirmations/carolin-christina-schuberth-source.pdf',
 }
 
 export function getTransferConfirmationPdfPath(transactionId) {
