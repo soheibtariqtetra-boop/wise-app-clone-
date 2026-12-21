@@ -531,13 +531,17 @@
   font-size: 15.167px;
   color: #b6b9b5;
   line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 190px);
 }
 
 .eur-screen__tx-amount {
   position: absolute;
   right: 17.33px;
-  top: 50%;
-  transform: translateY(-50%);
+  /* Align with title row so amount does not sit over the date line. */
+  top: 16px;
   font-family: 'Inter', sans-serif;
   font-weight: 700;
   font-size: 16.792px;

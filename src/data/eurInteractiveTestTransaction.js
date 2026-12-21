@@ -1,55 +1,55 @@
 /**
- * Interactive EUR transfer for AccountBalanceEURScreen — from 4476.pdf.
+ * Interactive EUR transfer for AccountBalanceEURScreen — from 1493.pdf.
  *
  * Sender (Your details / Paid out from): Umer Draz Afzal
- * Recipient: Carolin Christina Schuberth
- * Amount: −4,476 EUR
+ * Recipient: Adam Januszka
+ * Amount: −1,493 EUR
  *
  * Source stamps (PDF):
- *   created  December 17, 2026 12:00:58 BST
- *   funded   December 17, 2026 12:06:25 BST
- *   paid out December 17, 2026 (date only on PDF)
+ *   created  December 21, 2026 10:58 BST
+ *   funded   December 21, 2026 11:04:25 BST
+ *   paid out December 21, 2026 (date only on PDF)
  *
- * UI timeline display clocks: 12:00 → 12:02 → 12:04 → 12:06 PM
+ * UI timeline display clocks: 10:58 → 11:00 → 11:02 → 11:04 AM
  *
  * Note: PDF prints BST in December (UK winter is normally GMT) — flagged.
- * Confirmation: public/confirmations/carolin-christina-schuberth-source.pdf
+ * Confirmation: public/confirmations/adam-januszka-source.pdf
  *
- * Prior imports (Rolf 3931, Abdel 873) kept below for list / deep-link restore.
+ * Prior imports (Carolin 4476, Rolf 3931, Abdel 873) kept below for list / deep-link restore.
  */
 
 import { sampleAccountIdentity } from './sampleAccountIdentity.js'
 
-const DATE_STR = '2026-12-17T12:00:58+00:00' // Thursday, December 17, 2026
-const DATE_LABEL = 'Thursday, December 17'
+const DATE_STR = '2026-12-21T10:58:00+00:00' // Monday, December 21, 2026
+const DATE_LABEL = 'Monday, December 21'
 
-// UI timeline clocks (12-hour) — same pattern as prior imports:
-// 12:00 → 12:02 → 12:04 → 12:06 PM. Source PDF stamps remain on createdAtSource / fundedAtSource.
-const TIMELINE_SETUP = `${DATE_LABEL} at 12:00 PM`
-const TIMELINE_FUNDED = `${DATE_LABEL} at 12:02 PM`
-const TIMELINE_PAYOUT = `${DATE_LABEL} at 12:04 PM`
-const TIMELINE_COMPLETION = `${DATE_LABEL} at 12:06 PM`
+// UI timeline clocks (12-hour) — same +2 minute pattern as prior imports.
+// Source PDF stamps remain on createdAtSource / fundedAtSource.
+const TIMELINE_SETUP = `${DATE_LABEL} at 10:58 AM`
+const TIMELINE_FUNDED = `${DATE_LABEL} at 11:00 AM`
+const TIMELINE_PAYOUT = `${DATE_LABEL} at 11:02 AM`
+const TIMELINE_COMPLETION = `${DATE_LABEL} at 11:04 AM`
 
-/** Recipient — 4476.pdf Sent to. */
-const RECIPIENT_FULL = 'CAROLIN CHRISTINA SCHUBERTH'
-const RECIPIENT_COMPACT = 'CAROLIN CHRISTINA SCHUBERTH'
-const RECIPIENT_TITLE = 'Carolin Christina Schuberth'
+/** Recipient — 1493.pdf Sent to. */
+const RECIPIENT_FULL = 'ADAM JANUSZKA'
+const RECIPIENT_COMPACT = 'ADAM JANUSZKA'
+const RECIPIENT_TITLE = 'Adam Januszka'
 /** Matches shared prototype identity — display sender only, not a ledger post. */
 const SENDER_ACCOUNT_NAME = `${sampleAccountIdentity.fullName}'s`
 
 /**
- * Outgoing −4,476 EUR interactive transfer from 4476.pdf.
+ * Outgoing −1,493 EUR interactive transfer from 1493.pdf.
  * Clickable → TransferDetailsScreen01/02/03.
  */
 export const eurInteractiveTestTransaction = {
-  id: 'tx-import-carolin-christina-schuberth-4476',
+  id: 'tx-import-adam-januszka-1493',
   type: 'transfer',
   isInteractiveTest: true,
   isDemo: true,
   isSimulated: false,
   isTimelineUiTest: false,
   unverifiedImport: true,
-  importKey: 'import-4476-umer-carolin-4476',
+  importKey: 'import-1493-umer-adam-1493',
   // Not part of statement import or posted ledger.
   isStatementImport: false,
   title: RECIPIENT_FULL,
@@ -58,7 +58,7 @@ export const eurInteractiveTestTransaction = {
   compactRecipientName: RECIPIENT_COMPACT,
   listDisplayName: RECIPIENT_FULL,
   titleColor: '#F3F5F1',
-  amount: '-4,476 EUR',
+  amount: '-1,493 EUR',
   amountColor: '#F3F5F1',
   listIconKey: 'up',
   dateGroup: DATE_LABEL,
@@ -66,14 +66,14 @@ export const eurInteractiveTestTransaction = {
   dateStr: DATE_STR,
   currency: 'EUR',
   sourceOrder: 0,
-  signedAmountMajor: -4476,
-  // Verified financial source stamps (PDF).
-  createdAtSource: 'December 17, 2026 12:00:58 BST',
-  fundedAtSource: 'December 17, 2026 12:06:25 BST',
-  paidOutAtSource: 'December 17, 2026',
+  signedAmountMajor: -1493,
+  // Verified financial source stamps (PDF). Created clock has no seconds on source.
+  createdAtSource: 'December 21, 2026 10:58 BST',
+  fundedAtSource: 'December 21, 2026 11:04:25 BST',
+  paidOutAtSource: 'December 21, 2026',
   decemberBstDiscrepancy: true,
-  transactionNumber: '#2475885156',
-  pdfTransferReferencePrinted: '#2475885156',
+  transactionNumber: '#2475888961',
+  pdfTransferReferencePrinted: '#2475888961',
   bankingPartnerReference: 'GW26100723803737',
   membershipNumberPrinted: 'P101684505',
   paymentReference: 'UMER DRAZ AFZAL',
@@ -86,12 +86,72 @@ export const eurInteractiveTestTransaction = {
   timelinePayoutTimestamp: TIMELINE_PAYOUT,
   timelineCompletionTimestamp: TIMELINE_COMPLETION,
   timelineCompletionTitle: "Your transfer's complete",
-  timelineCompletionDetail: `We sent 4,476 EUR to ${RECIPIENT_FULL}.`,
+  timelineCompletionDetail: `We sent 1,493 EUR to ${RECIPIENT_FULL}.`,
   recipientBankDetails: {
     bankDetailsHeadingName: RECIPIENT_TITLE,
     accountHolderName: RECIPIENT_TITLE,
+    swiftBic: 'BYLADEM1REG',
+    // PDF print: DE46741514500240460204 → standard 4-char groups
+    iban: 'DE46 7415 1450 0240 4602 04',
+    bankNameLines: ['Sparkasse Regen-Viechtach'],
+  },
+  senderSideBankDetails: {
+    iban: 'BE58 9030 1491 1979',
+    swiftBic: 'TRWIBEB1XXX',
+    accountHolderPrinted: 'Umer Draz Afzal',
+    note: 'Paid-out-from identifiers from 1493.pdf',
+  },
+}
+
+/** Prior 4476.pdf import — kept for EUR list / history / deep links. */
+export const carolinChristinaSchuberthImportTransfer = {
+  id: 'tx-import-carolin-christina-schuberth-4476',
+  type: 'transfer',
+  isInteractiveTest: false,
+  isDemo: true,
+  isSimulated: false,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  importKey: 'import-4476-umer-carolin-4476',
+  isStatementImport: false,
+  title: 'CAROLIN CHRISTINA SCHUBERTH',
+  displayName: 'CAROLIN CHRISTINA SCHUBERTH',
+  fullRecipientName: 'CAROLIN CHRISTINA SCHUBERTH',
+  compactRecipientName: 'CAROLIN CHRISTINA SCHUBERTH',
+  listDisplayName: 'CAROLIN CHRISTINA SCHUBERTH',
+  titleColor: '#F3F5F1',
+  amount: '-4,476 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: 'Thursday, December 17',
+  date: 'Thursday, December 17',
+  dateStr: '2026-12-17T12:00:58+00:00',
+  currency: 'EUR',
+  sourceOrder: 1,
+  signedAmountMajor: -4476,
+  createdAtSource: 'December 17, 2026 12:00:58 BST',
+  fundedAtSource: 'December 17, 2026 12:06:25 BST',
+  paidOutAtSource: 'December 17, 2026',
+  decemberBstDiscrepancy: true,
+  transactionNumber: '#2475885156',
+  pdfTransferReferencePrinted: '#2475885156',
+  bankingPartnerReference: 'GW26100723803737',
+  membershipNumberPrinted: 'P101684505',
+  paymentReference: 'UMER DRAZ AFZAL',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'CAROLIN CHRISTINA SCHUBERTH received',
+  senderAccountName: SENDER_ACCOUNT_NAME,
+  timelineTimestamp: 'Thursday, December 17 at 12:00 PM',
+  timelineSetupTimestamp: 'Thursday, December 17 at 12:00 PM',
+  timelineFundedTimestamp: 'Thursday, December 17 at 12:02 PM',
+  timelinePayoutTimestamp: 'Thursday, December 17 at 12:04 PM',
+  timelineCompletionTimestamp: 'Thursday, December 17 at 12:06 PM',
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 4,476 EUR to CAROLIN CHRISTINA SCHUBERTH.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Carolin Christina Schuberth',
+    accountHolderName: 'Carolin Christina Schuberth',
     swiftBic: 'HYVEDEMM289',
-    // PDF print: DE53771200730301508514 → standard 4-char groups
     iban: 'DE53 7712 0073 0301 5085 14',
     bankNameLines: ['HypoVereinsbank'],
   },
@@ -127,7 +187,7 @@ export const rolfSchneiderImportTransfer = {
   date: 'Monday, December 14',
   dateStr: '2026-12-14T03:42:58+00:00',
   currency: 'EUR',
-  sourceOrder: 1,
+  sourceOrder: 2,
   signedAmountMajor: -3931,
   createdAtSource: 'December 14, 2026 03:42:58 BST',
   fundedAtSource: 'December 14, 2026 03:48:25 BST',
@@ -187,7 +247,7 @@ export const abdelRodriguezMarquezImportTransfer = {
   date: 'Tuesday, December 08',
   dateStr: '2026-12-08T06:10:58+00:00',
   currency: 'EUR',
-  sourceOrder: 2,
+  sourceOrder: 3,
   signedAmountMajor: -873,
   createdAtSource: 'December 08, 2026 06:10:58 BST',
   fundedAtSource: 'December 08, 2026 06:16:25 BST',
@@ -227,6 +287,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === carolinChristinaSchuberthImportTransfer.id) {
+    return carolinChristinaSchuberthImportTransfer
   }
   if (txId === rolfSchneiderImportTransfer.id) {
     return rolfSchneiderImportTransfer

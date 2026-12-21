@@ -10,6 +10,48 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source file: 1493.pdf
+   * Local private copy: scratch/private-reference/1493_PRIVATE.pdf
+   * Sender Umer Draz Afzal → Adam Januszka, −1,493 EUR.
+   * Note: PDF prints BST on December 21 (UK winter is GMT) — flag timezone discrepancy.
+   * Created clock on PDF has no seconds (10:58 BST).
+   */
+  'import-1493-umer-adam-1493': {
+    verified: false,
+    sourceFileName: '1493.pdf',
+    privateStoragePath: 'scratch/private-reference/1493_PRIVATE.pdf',
+    publicConfirmationPath: 'public/confirmations/adam-januszka-source.pdf',
+    linkedTransactionId: 'tx-import-adam-januszka-1493',
+    extracted: {
+      senderName: 'Umer Draz Afzal',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Adam Januszka',
+      amountMajor: 1493.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 21, 2026 10:58 BST',
+      fundedAtSource: 'December 21, 2026 11:04:25 BST',
+      paidOutAtSource: 'December 21, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2475888961',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'UMER DRAZ AFZAL',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Umer Draz Afzal',
+      recipientBankName: 'Sparkasse Regen-Viechtach',
+      recipientIban: 'DE46 7415 1450 0240 4602 04',
+      recipientBic: 'BYLADEM1REG',
+    },
+  },
+
+  /**
    * Source file: 4476.pdf
    * Local private copy: scratch/private-reference/4476_PRIVATE.pdf
    * Sender Umer Draz Afzal → Carolin Christina Schuberth, −4,476 EUR.

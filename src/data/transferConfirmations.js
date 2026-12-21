@@ -27,6 +27,10 @@
  * carolin-christina-schuberth-source.pdf — 4476.pdf
  * (Umer Draz Afzal → Carolin Christina Schuberth, −4,476 EUR).
  * Private copy: scratch/private-reference/4476_PRIVATE.pdf.
+ *
+ * adam-januszka-source.pdf — 1493.pdf
+ * (Umer Draz Afzal → Adam Januszka, −1,493 EUR).
+ * Private copy: scratch/private-reference/1493_PRIVATE.pdf.
  */
 export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-transfer-jose-antonio-maldonado': '/confirmations/lucas-confirmation.pdf',
@@ -37,6 +41,7 @@ export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-import-abdel-rodriguez-marquez-873': '/confirmations/abdel-rodriguez-marquez-source.pdf',
   'tx-import-rolf-schneider-3931': '/confirmations/rolf-schneider-source.pdf',
   'tx-import-carolin-christina-schuberth-4476': '/confirmations/carolin-christina-schuberth-source.pdf',
+  'tx-import-adam-januszka-1493': '/confirmations/adam-januszka-source.pdf',
 }
 
 export function getTransferConfirmationPdfPath(transactionId) {

@@ -8,6 +8,7 @@ import {
 } from '../../data/eurStatementImport'
 import {
   eurInteractiveTestTransaction,
+  carolinChristinaSchuberthImportTransfer,
   rolfSchneiderImportTransfer,
   abdelRodriguezMarquezImportTransfer,
 } from '../../data/eurInteractiveTestTransaction'
@@ -56,10 +57,11 @@ function AccountBalanceEURScreen({ onClose, onSelectTransaction, onOpenDetails }
   const [interestVisible, setInterestVisible] = useState(true)
   const [isScrolled, setIsScrolled]           = useState(false)
   const scrollRef                             = useRef(null)
-  // 40 statement rows (read-only) + Carolin/Rolf/Abdel imports + unverified 672 (2) import.
+  // 40 statement rows (read-only) + Adam/Carolin/Rolf/Abdel imports + unverified 672 (2) import.
   const listTransactions = sortStatementTransactions([
     ...eurStatementTransactions,
     eurInteractiveTestTransaction,
+    carolinChristinaSchuberthImportTransfer,
     rolfSchneiderImportTransfer,
     abdelRodriguezMarquezImportTransfer,
     zhichaoWangImportTransfer,
