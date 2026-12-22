@@ -439,11 +439,16 @@ export const horizonBusinessOutgoing = {
 // Full transaction history grouped by date
 export const mockFullTransactions = [
   {
-    "dateGroup": "Monday, December 21",
+    "dateGroup": "Tuesday, December 22",
     "transactions": [
       dierKarimov380Transfer,
       dierKarimov447Transfer,
-      dierKarimov450Transfer,
+      dierKarimov450Transfer
+    ]
+  },
+  {
+    "dateGroup": "Monday, December 21",
+    "transactions": [
       adamJanuszkaImportTransfer
     ]
   },

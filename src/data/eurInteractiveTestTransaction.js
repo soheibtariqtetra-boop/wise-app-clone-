@@ -1,5 +1,5 @@
 /**
- * Interactive EUR transfers for AccountBalanceEURScreen — 21/12/2026.
+ * Interactive EUR transfers for AccountBalanceEURScreen — 22/12/2026.
  *
  * Sender: RASCOL MICHEL
  * Recipient: Dier Karimov / ERSTE BANK (Austria)
@@ -10,7 +10,7 @@
 
 import { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAccountIdentity.js'
 
-const DATE_LABEL = 'Monday, December 21'
+const DATE_LABEL = 'Tuesday, December 22'
 const RECIPIENT_FULL = 'DIER KARIMOV'
 const RECIPIENT_TITLE = 'Dier Karimov'
 const SENDER_ACCOUNT_NAME = `${sampleAccountIdentity.fullName}'s`
@@ -56,9 +56,9 @@ function buildDierKarimovTransfer({
     currency: 'EUR',
     sourceOrder,
     signedAmountMajor: -amountMajor,
-    createdAtSource: `December 21, 2026 ${startClock}`,
-    fundedAtSource: `December 21, 2026 ${endClock}`,
-    paidOutAtSource: 'December 21, 2026',
+    createdAtSource: `December 22, 2026 ${startClock}`,
+    fundedAtSource: `December 22, 2026 ${endClock}`,
+    paidOutAtSource: 'December 22, 2026',
     transactionNumber,
     pdfTransferReferencePrinted: transactionNumber,
     bankingPartnerReference: undefined,
@@ -89,13 +89,13 @@ function buildDierKarimovTransfer({
   }
 }
 
-/** Newest of the three 21/12 payments — €380, 11:10 to 11:19 AM. */
+/** Newest of the three 22/12 payments — €380, 11:10 to 11:19 AM. */
 export const eurInteractiveTestTransaction = buildDierKarimovTransfer({
   id: 'tx-rascol-dier-karimov-380',
   amountMajor: 380,
   startClock: '11:10 AM',
   endClock: '11:19 AM',
-  startIso: '2026-12-21T11:10:00+00:00',
+  startIso: '2026-12-22T11:10:00+00:00',
   sourceOrder: 0,
   isInteractiveTest: true,
   transactionNumber: '#2475851621',
@@ -107,7 +107,7 @@ export const dierKarimov447Transfer = buildDierKarimovTransfer({
   amountMajor: 447,
   startClock: '11:00 AM',
   endClock: '11:10 AM',
-  startIso: '2026-12-21T11:00:00+00:00',
+  startIso: '2026-12-22T11:00:00+00:00',
   sourceOrder: 0,
   isInteractiveTest: false,
   transactionNumber: '#2475853658',
@@ -119,7 +119,7 @@ export const dierKarimov450Transfer = buildDierKarimovTransfer({
   amountMajor: 450,
   startClock: '10:58 AM',
   endClock: '11:00 AM',
-  startIso: '2026-12-21T10:58:00+00:00',
+  startIso: '2026-12-22T10:58:00+00:00',
   sourceOrder: 0,
   isInteractiveTest: false,
   transactionNumber: '#2475819293',
@@ -145,8 +145,8 @@ export const adamJanuszkaImportTransfer = {
   amount: '-1,493 EUR',
   amountColor: '#F3F5F1',
   listIconKey: 'up',
-  dateGroup: DATE_LABEL,
-  date: DATE_LABEL,
+  dateGroup: 'Monday, December 21',
+  date: 'Monday, December 21',
   dateStr: '2026-12-21T10:58:00+00:00',
   currency: 'EUR',
   sourceOrder: 1,
