@@ -1,73 +1,156 @@
 /**
- * Interactive EUR transfer for AccountBalanceEURScreen — from 1493.pdf.
+ * Interactive EUR transfers for AccountBalanceEURScreen — 21/12/2026.
  *
- * Sender (Your details / Paid out from): Umer Draz Afzal
- * Recipient: Adam Januszka
- * Amount: −1,493 EUR
+ * Sender: RASCOL MICHEL
+ * Recipient: Dier Karimov / ERSTE BANK (Austria)
+ * No confirmation PDF. Transfer numbers and recipient BIC are display placeholders.
  *
- * Source stamps (PDF):
- *   created  December 21, 2026 10:58 BST
- *   funded   December 21, 2026 11:04:25 BST
- *   paid out December 21, 2026 (date only on PDF)
- *
- * UI timeline display clocks: 10:58 → 11:00 → 11:02 → 11:04 AM
- *
- * Note: PDF prints BST in December (UK winter is normally GMT) — flagged.
- * Confirmation: public/confirmations/adam-januszka-source.pdf
- *
- * Prior imports (Carolin 4476, Rolf 3931, Abdel 873) kept below for list / deep-link restore.
+ * Prior imports (Adam 1493, Carolin 4476, Rolf 3931, Abdel 873) kept below.
  */
 
-import { sampleAccountIdentity } from './sampleAccountIdentity.js'
+import { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAccountIdentity.js'
 
-const DATE_STR = '2026-12-21T10:58:00+00:00' // Monday, December 21, 2026
 const DATE_LABEL = 'Monday, December 21'
-
-// UI timeline clocks (12-hour) — same +2 minute pattern as prior imports.
-// Source PDF stamps remain on createdAtSource / fundedAtSource.
-const TIMELINE_SETUP = `${DATE_LABEL} at 10:58 AM`
-const TIMELINE_FUNDED = `${DATE_LABEL} at 11:00 AM`
-const TIMELINE_PAYOUT = `${DATE_LABEL} at 11:02 AM`
-const TIMELINE_COMPLETION = `${DATE_LABEL} at 11:04 AM`
-
-/** Recipient — 1493.pdf Sent to. */
-const RECIPIENT_FULL = 'ADAM JANUSZKA'
-const RECIPIENT_COMPACT = 'ADAM JANUSZKA'
-const RECIPIENT_TITLE = 'Adam Januszka'
-/** Matches shared prototype identity — display sender only, not a ledger post. */
+const RECIPIENT_FULL = 'DIER KARIMOV'
+const RECIPIENT_TITLE = 'Dier Karimov'
 const SENDER_ACCOUNT_NAME = `${sampleAccountIdentity.fullName}'s`
+const HISTORICAL_UMER_SENDER = "Umer Draz Afzal's"
 
-/**
- * Outgoing −1,493 EUR interactive transfer from 1493.pdf.
- * Clickable → TransferDetailsScreen01/02/03.
- */
-export const eurInteractiveTestTransaction = {
+/** Display-only placeholder BIC — not a verified Erste Bank routing code. */
+const DIER_KARIMOV_PLACEHOLDER_BIC = 'BOEEAT74XXX'
+
+function buildDierKarimovTransfer({
+  id,
+  amountMajor,
+  startClock,
+  endClock,
+  startIso,
+  sourceOrder,
+  isInteractiveTest,
+  transactionNumber,
+}) {
+  const amountLabel = `-${amountMajor} EUR`
+  const setup = `${DATE_LABEL} at ${startClock}`
+  const complete = `${DATE_LABEL} at ${endClock}`
+  return {
+    id,
+    type: 'transfer',
+    isInteractiveTest,
+    isDemo: true,
+    isSimulated: true,
+    isTimelineUiTest: false,
+    unverifiedImport: true,
+    isStatementImport: false,
+    title: RECIPIENT_FULL,
+    displayName: RECIPIENT_FULL,
+    fullRecipientName: RECIPIENT_FULL,
+    compactRecipientName: RECIPIENT_FULL,
+    listDisplayName: RECIPIENT_FULL,
+    titleColor: '#F3F5F1',
+    amount: amountLabel,
+    amountColor: '#F3F5F1',
+    listIconKey: 'up',
+    dateGroup: DATE_LABEL,
+    date: DATE_LABEL,
+    dateStr: startIso,
+    currency: 'EUR',
+    sourceOrder,
+    signedAmountMajor: -amountMajor,
+    createdAtSource: `December 21, 2026 ${startClock}`,
+    fundedAtSource: `December 21, 2026 ${endClock}`,
+    paidOutAtSource: 'December 21, 2026',
+    transactionNumber,
+    pdfTransferReferencePrinted: transactionNumber,
+    bankingPartnerReference: undefined,
+    recipientReceivedLabel: `${RECIPIENT_FULL} received`,
+    senderAccountName: SENDER_ACCOUNT_NAME,
+    // Only the user-provided start/end clocks — no invented intermediate times.
+    timelineTimestamp: setup,
+    timelineSetupTimestamp: setup,
+    timelineFundedTimestamp: setup,
+    timelinePayoutTimestamp: complete,
+    timelineCompletionTimestamp: complete,
+    timelineCompletionTitle: "Your transfer's complete",
+    timelineCompletionDetail: `We sent ${amountMajor} EUR to ${RECIPIENT_FULL}.`,
+    recipientBankDetails: {
+      bankDetailsHeadingName: RECIPIENT_TITLE,
+      accountHolderName: RECIPIENT_TITLE,
+      swiftBic: DIER_KARIMOV_PLACEHOLDER_BIC,
+      iban: 'AT75 2011 1847 5415 9900',
+      bankNameLines: ['ERSTE BANK (Austria)'],
+    },
+    senderSideBankDetails: {
+      iban: authorizedReceivingEurAccount.ibanDisplay,
+      swiftBic: authorizedReceivingEurAccount.swiftBic,
+      accountHolderPrinted: sampleAccountIdentity.fullName,
+      accountNumber: '09015616019',
+      note: 'Sender account no. 09015616019; IBAN last 6 digits replaced only',
+    },
+  }
+}
+
+/** Newest of the three 21/12 payments — €380, 11:10 to 11:19 AM. */
+export const eurInteractiveTestTransaction = buildDierKarimovTransfer({
+  id: 'tx-rascol-dier-karimov-380',
+  amountMajor: 380,
+  startClock: '11:10 AM',
+  endClock: '11:19 AM',
+  startIso: '2026-12-21T11:10:00+00:00',
+  sourceOrder: 0,
+  isInteractiveTest: true,
+  transactionNumber: '#2475851621',
+})
+
+/** €447, 11:00 to 11:10 AM. */
+export const dierKarimov447Transfer = buildDierKarimovTransfer({
+  id: 'tx-rascol-dier-karimov-447',
+  amountMajor: 447,
+  startClock: '11:00 AM',
+  endClock: '11:10 AM',
+  startIso: '2026-12-21T11:00:00+00:00',
+  sourceOrder: 0,
+  isInteractiveTest: false,
+  transactionNumber: '#2475853658',
+})
+
+/** €450, 10:58 to 11:00 AM. */
+export const dierKarimov450Transfer = buildDierKarimovTransfer({
+  id: 'tx-rascol-dier-karimov-450',
+  amountMajor: 450,
+  startClock: '10:58 AM',
+  endClock: '11:00 AM',
+  startIso: '2026-12-21T10:58:00+00:00',
+  sourceOrder: 0,
+  isInteractiveTest: false,
+  transactionNumber: '#2475819293',
+})
+
+/** Prior 1493.pdf import — kept for EUR list / history / deep links. */
+export const adamJanuszkaImportTransfer = {
   id: 'tx-import-adam-januszka-1493',
   type: 'transfer',
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: false,
   isTimelineUiTest: false,
   unverifiedImport: true,
   importKey: 'import-1493-umer-adam-1493',
-  // Not part of statement import or posted ledger.
   isStatementImport: false,
-  title: RECIPIENT_FULL,
-  displayName: RECIPIENT_FULL,
-  fullRecipientName: RECIPIENT_FULL,
-  compactRecipientName: RECIPIENT_COMPACT,
-  listDisplayName: RECIPIENT_FULL,
+  title: 'ADAM JANUSZKA',
+  displayName: 'ADAM JANUSZKA',
+  fullRecipientName: 'ADAM JANUSZKA',
+  compactRecipientName: 'ADAM JANUSZKA',
+  listDisplayName: 'ADAM JANUSZKA',
   titleColor: '#F3F5F1',
   amount: '-1,493 EUR',
   amountColor: '#F3F5F1',
   listIconKey: 'up',
   dateGroup: DATE_LABEL,
   date: DATE_LABEL,
-  dateStr: DATE_STR,
+  dateStr: '2026-12-21T10:58:00+00:00',
   currency: 'EUR',
-  sourceOrder: 0,
+  sourceOrder: 1,
   signedAmountMajor: -1493,
-  // Verified financial source stamps (PDF). Created clock has no seconds on source.
   createdAtSource: 'December 21, 2026 10:58 BST',
   fundedAtSource: 'December 21, 2026 11:04:25 BST',
   paidOutAtSource: 'December 21, 2026',
@@ -78,20 +161,19 @@ export const eurInteractiveTestTransaction = {
   membershipNumberPrinted: 'P101684505',
   paymentReference: 'UMER DRAZ AFZAL',
   feesLabel: '0.00 EUR',
-  recipientReceivedLabel: `${RECIPIENT_FULL} received`,
-  senderAccountName: SENDER_ACCOUNT_NAME,
-  timelineTimestamp: TIMELINE_SETUP,
-  timelineSetupTimestamp: TIMELINE_SETUP,
-  timelineFundedTimestamp: TIMELINE_FUNDED,
-  timelinePayoutTimestamp: TIMELINE_PAYOUT,
-  timelineCompletionTimestamp: TIMELINE_COMPLETION,
+  recipientReceivedLabel: 'ADAM JANUSZKA received',
+  senderAccountName: HISTORICAL_UMER_SENDER,
+  timelineTimestamp: 'Monday, December 21 at 10:58 AM',
+  timelineSetupTimestamp: 'Monday, December 21 at 10:58 AM',
+  timelineFundedTimestamp: 'Monday, December 21 at 11:00 AM',
+  timelinePayoutTimestamp: 'Monday, December 21 at 11:02 AM',
+  timelineCompletionTimestamp: 'Monday, December 21 at 11:04 AM',
   timelineCompletionTitle: "Your transfer's complete",
-  timelineCompletionDetail: `We sent 1,493 EUR to ${RECIPIENT_FULL}.`,
+  timelineCompletionDetail: 'We sent 1,493 EUR to ADAM JANUSZKA.',
   recipientBankDetails: {
-    bankDetailsHeadingName: RECIPIENT_TITLE,
-    accountHolderName: RECIPIENT_TITLE,
+    bankDetailsHeadingName: 'Adam Januszka',
+    accountHolderName: 'Adam Januszka',
     swiftBic: 'BYLADEM1REG',
-    // PDF print: DE46741514500240460204 → standard 4-char groups
     iban: 'DE46 7415 1450 0240 4602 04',
     bankNameLines: ['Sparkasse Regen-Viechtach'],
   },
@@ -140,7 +222,7 @@ export const carolinChristinaSchuberthImportTransfer = {
   paymentReference: 'UMER DRAZ AFZAL',
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'CAROLIN CHRISTINA SCHUBERTH received',
-  senderAccountName: SENDER_ACCOUNT_NAME,
+  senderAccountName: HISTORICAL_UMER_SENDER,
   timelineTimestamp: 'Thursday, December 17 at 12:00 PM',
   timelineSetupTimestamp: 'Thursday, December 17 at 12:00 PM',
   timelineFundedTimestamp: 'Thursday, December 17 at 12:02 PM',
@@ -200,7 +282,7 @@ export const rolfSchneiderImportTransfer = {
   paymentReference: 'UMER DRAZ AFZAL',
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'ROLF SCHNEIDER received',
-  senderAccountName: SENDER_ACCOUNT_NAME,
+  senderAccountName: HISTORICAL_UMER_SENDER,
   timelineTimestamp: 'Monday, December 14 at 03:42 AM',
   timelineSetupTimestamp: 'Monday, December 14 at 03:42 AM',
   timelineFundedTimestamp: 'Monday, December 14 at 03:44 AM',
@@ -260,7 +342,7 @@ export const abdelRodriguezMarquezImportTransfer = {
   paymentReference: 'UMER DRAZ AFZAL',
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'ABDEL RODRIGUEZ MARQUEZ received',
-  senderAccountName: SENDER_ACCOUNT_NAME,
+  senderAccountName: HISTORICAL_UMER_SENDER,
   timelineTimestamp: 'Tuesday, December 08 at 06:10 AM',
   timelineSetupTimestamp: 'Tuesday, December 08 at 06:10 AM',
   timelineFundedTimestamp: 'Tuesday, December 08 at 06:12 AM',
@@ -287,6 +369,15 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === dierKarimov447Transfer.id) {
+    return dierKarimov447Transfer
+  }
+  if (txId === dierKarimov450Transfer.id) {
+    return dierKarimov450Transfer
+  }
+  if (txId === adamJanuszkaImportTransfer.id) {
+    return adamJanuszkaImportTransfer
   }
   if (txId === carolinChristinaSchuberthImportTransfer.id) {
     return carolinChristinaSchuberthImportTransfer

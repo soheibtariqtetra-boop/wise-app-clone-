@@ -1,4 +1,5 @@
 import React from 'react'
+import { mockEurAccount } from '../../data/mockData'
 import './CurrencyDetailsScreen.css'
 
 import imgBackButton from '../../assets/currency-details/btn-back.png'
@@ -68,7 +69,7 @@ function CurrencyDetailsScreen({ onBack, onEurClick, onGbpClick, onOtherCurrenci
           type="button"
           className="currency-option-row"
           onClick={onEurClick}
-          aria-label="Euro — BE58 9030 1491 1979"
+          aria-label={`Euro — ${mockEurAccount.ibanDisplay || mockEurAccount.iban}`}
           data-node-id="169:92"
         >
           <div className="currency-option-row__flag-container" data-node-id="169:93">
@@ -76,7 +77,7 @@ function CurrencyDetailsScreen({ onBack, onEurClick, onGbpClick, onOtherCurrenci
           </div>
           <div className="currency-option-row__text-group" data-node-id="169:94">
             <span className="currency-option-row__currency-name" data-node-id="169:95">Euro</span>
-            <span className="currency-option-row__account-details" data-node-id="169:96">BE58 9030 1491 1979</span>
+            <span className="currency-option-row__account-details" data-node-id="169:96">{mockEurAccount.ibanDisplay || mockEurAccount.iban}</span>
           </div>
           <img src={imgChevron} alt="" className="currency-option-row__chevron" data-node-id="169:97" draggable={false} />
         </button>
