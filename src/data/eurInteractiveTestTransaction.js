@@ -3,7 +3,7 @@
  *
  * Latest: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
  * Prior: Rascol Michel → Dier Karimov (380 / 447 / 450).
- * No confirmation PDF for Mohamed. Recipient BIC and transfer number not provided.
+ * No confirmation PDF for Mohamed. Transfer number and recipient BIC are display placeholders.
  *
  * Prior imports (Adam 1493, Carolin 4476, Rolf 3931, Abdel 873) kept below.
  */
@@ -126,9 +126,8 @@ export const eurInteractiveTestTransaction = {
   createdAtSource: 'December 22, 2026 14:18:03',
   fundedAtSource: 'December 22, 2026 14:18:03',
   paidOutAtSource: 'December 22, 2026',
-  // Transfer number not provided.
-  transactionNumber: undefined,
-  pdfTransferReferencePrinted: undefined,
+  transactionNumber: '#2475815097',
+  pdfTransferReferencePrinted: '#2475815097',
   bankingPartnerReference: undefined,
   paymentReference: undefined,
   feesLabel: '0.00 EUR',
@@ -144,10 +143,13 @@ export const eurInteractiveTestTransaction = {
   recipientBankDetails: {
     bankDetailsHeadingName: 'Mohamed Khechab',
     accountHolderName: 'Mohamed Khechab',
-    // Recipient BIC / bank name not provided.
-    swiftBic: undefined,
+    // Display-only placeholder BIC — not a verified ClearBank routing code.
+    swiftBic: 'NWFONL74XXX',
     iban: 'NL66 CLRB 0050 3857 01',
-    bankNameLines: undefined,
+    bankNameLines: [
+      'CLEARBANK EUROPE N.V.',
+      'STADHOUDERSKADE 85, AMSTERDAM, NETHERLANDS',
+    ],
   },
   senderSideBankDetails: {
     iban: authorizedReceivingEurAccount.ibanDisplay,
