@@ -92,12 +92,14 @@ function buildDierKarimovTransfer({
 }
 
 const MOHAMED_DATE_LABEL = 'Tuesday, December 22'
-const MOHAMED_CLOCK = '2:18 PM'
-const MOHAMED_STAMP = `${MOHAMED_DATE_LABEL} at ${MOHAMED_CLOCK}`
+const MOHAMED_SETUP_STAMP = `${MOHAMED_DATE_LABEL} at 2:18 PM`
+const MOHAMED_FUNDED_STAMP = `${MOHAMED_DATE_LABEL} at 2:19 PM`
+const MOHAMED_PAYOUT_STAMP = `${MOHAMED_DATE_LABEL} at 2:19 PM`
+const MOHAMED_COMPLETE_STAMP = `${MOHAMED_DATE_LABEL} at 2:20 PM`
 
 /**
  * Latest 22/12 payment — −981 EUR to MOHAMED KHECHAB at 14:18:03.
- * Instant transfer: only the provided clock is shown.
+ * Timeline clocks: 2:18 → 2:19 → 2:19 → 2:20 PM.
  */
 export const eurInteractiveTestTransaction = {
   id: 'tx-isfried-mohamed-khechab-981',
@@ -133,11 +135,11 @@ export const eurInteractiveTestTransaction = {
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'MOHAMED KHECHAB received',
   senderAccountName: `${sampleAccountIdentity.fullName}'s`,
-  timelineTimestamp: MOHAMED_STAMP,
-  timelineSetupTimestamp: MOHAMED_STAMP,
-  timelineFundedTimestamp: MOHAMED_STAMP,
-  timelinePayoutTimestamp: MOHAMED_STAMP,
-  timelineCompletionTimestamp: MOHAMED_STAMP,
+  timelineTimestamp: MOHAMED_SETUP_STAMP,
+  timelineSetupTimestamp: MOHAMED_SETUP_STAMP,
+  timelineFundedTimestamp: MOHAMED_FUNDED_STAMP,
+  timelinePayoutTimestamp: MOHAMED_PAYOUT_STAMP,
+  timelineCompletionTimestamp: MOHAMED_COMPLETE_STAMP,
   timelineCompletionTitle: "Your transfer's complete",
   timelineCompletionDetail: 'We sent 981 EUR to MOHAMED KHECHAB.',
   recipientBankDetails: {

@@ -17,6 +17,7 @@ import {
   abdelRodriguezMarquezImportTransfer,
 } from '../../data/eurInteractiveTestTransaction'
 import { zhichaoWangImportTransfer } from '../../data/mockData'
+import { eurDec23IncomingTransactions } from '../../data/eurDec23IncomingTransactions'
 
 /* ── Local assets (extracted from Figma nodes 31:454 & 24:144) ── */
 import imgClose         from '../../assets/accounts/eur/btn-close.png'
@@ -61,9 +62,10 @@ function AccountBalanceEURScreen({ onClose, onSelectTransaction, onOpenDetails }
   const [interestVisible, setInterestVisible] = useState(true)
   const [isScrolled, setIsScrolled]           = useState(false)
   const scrollRef                             = useRef(null)
-  // 40 statement rows (read-only) + Mohamed/Dier/Adam/Carolin/Rolf/Abdel imports + unverified 672 (2) import.
+  // 40 statement rows (read-only) + Dec 23 incoming + Mohamed/Dier/Adam/Carolin/Rolf/Abdel imports + unverified 672 (2) import.
   const listTransactions = sortStatementTransactions([
     ...eurStatementTransactions,
+    ...eurDec23IncomingTransactions,
     eurInteractiveTestTransaction,
     dierKarimov380Transfer,
     dierKarimov447Transfer,

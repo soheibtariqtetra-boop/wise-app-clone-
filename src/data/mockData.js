@@ -23,6 +23,7 @@ import {
   rolfSchneiderImportTransfer,
   abdelRodriguezMarquezImportTransfer,
 } from './eurInteractiveTestTransaction.js'
+import { eurDec23IncomingTransactions } from './eurDec23IncomingTransactions.js'
 
 export { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAccountIdentity.js'
 
@@ -439,6 +440,12 @@ export const horizonBusinessOutgoing = {
 
 // Full transaction history grouped by date
 export const mockFullTransactions = [
+  {
+    "dateGroup": "Wednesday, December 23",
+    "transactions": [
+      ...eurDec23IncomingTransactions
+    ]
+  },
   {
     "dateGroup": "Tuesday, December 22",
     "transactions": [
