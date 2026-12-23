@@ -1,9 +1,10 @@
 /**
- * Interactive EUR transfers for AccountBalanceEURScreen — 22/12/2026.
+ * Interactive EUR transfers for AccountBalanceEURScreen.
  *
- * Latest: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
+ * Latest: Umer Draz Afzal → MATEJ SANDTNER, −1,000 EUR, 23 Dec 8:30 PM.
+ * Prior: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
  * Prior: Rascol Michel → Dier Karimov (380 / 447 / 450).
- * No confirmation PDF for Mohamed. Transfer number and recipient BIC are display placeholders.
+ * No confirmation PDF for Matej or Mohamed.
  *
  * Prior imports (Adam 1493, Carolin 4476, Rolf 3931, Abdel 873) kept below.
  */
@@ -97,14 +98,83 @@ const MOHAMED_FUNDED_STAMP = `${MOHAMED_DATE_LABEL} at 2:19 PM`
 const MOHAMED_PAYOUT_STAMP = `${MOHAMED_DATE_LABEL} at 2:19 PM`
 const MOHAMED_COMPLETE_STAMP = `${MOHAMED_DATE_LABEL} at 2:20 PM`
 
+const MATEJ_DATE_LABEL = 'Wednesday, December 23'
+const MATEJ_SETUP_STAMP = `${MATEJ_DATE_LABEL} at 8:30 PM`
+const MATEJ_FUNDED_STAMP = `${MATEJ_DATE_LABEL} at 8:32 PM`
+const MATEJ_PAYOUT_STAMP = `${MATEJ_DATE_LABEL} at 8:34 PM`
+const MATEJ_COMPLETE_STAMP = `${MATEJ_DATE_LABEL} at 8:36 PM`
+
 /**
- * Latest 22/12 payment — −981 EUR to MOHAMED KHECHAB at 14:18:03.
- * Timeline clocks: 2:18 → 2:19 → 2:19 → 2:20 PM.
+ * Latest 23/12 outgoing — −1,000 EUR to MATEJ SANDTNER at 8:30 PM.
+ * Sender on this row: Umer Draz Afzal.
+ * Recipient IBAN provided; bank / BIC / transfer number are display placeholders.
  */
 export const eurInteractiveTestTransaction = {
-  id: 'tx-isfried-mohamed-khechab-981',
+  id: 'tx-umer-matej-sandtner-1000',
   type: 'transfer',
   isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: true,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  isStatementImport: false,
+  title: 'MATEJ SANDTNER',
+  displayName: 'MATEJ SANDTNER',
+  fullRecipientName: 'MATEJ SANDTNER',
+  compactRecipientName: 'MATEJ SANDTNER',
+  listDisplayName: 'MATEJ SANDTNER',
+  titleColor: '#F3F5F1',
+  amount: '-1,000 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: MATEJ_DATE_LABEL,
+  date: MATEJ_DATE_LABEL,
+  dateStr: '2026-12-23T20:30:00+00:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -1000,
+  createdAtSource: 'December 23, 2026 8:30 PM',
+  fundedAtSource: 'December 23, 2026 8:32 PM',
+  paidOutAtSource: 'December 23, 2026',
+  transactionNumber: '#2475893041',
+  pdfTransferReferencePrinted: '#2475893041',
+  bankingPartnerReference: undefined,
+  paymentReference: 'UMER DRAZ AFZAL',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'MATEJ SANDTNER received',
+  senderAccountName: "Umer Draz Afzal's",
+  timelineTimestamp: MATEJ_SETUP_STAMP,
+  timelineSetupTimestamp: MATEJ_SETUP_STAMP,
+  timelineFundedTimestamp: MATEJ_FUNDED_STAMP,
+  timelinePayoutTimestamp: MATEJ_PAYOUT_STAMP,
+  timelineCompletionTimestamp: MATEJ_COMPLETE_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 1,000 EUR to MATEJ SANDTNER.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Matej Sandtner',
+    accountHolderName: 'Matej Sandtner',
+    // Display-only placeholder BIC matching SK bank code 0900.
+    swiftBic: 'GIBASKBX',
+    iban: 'SK33 0900 0000 0001 8203 9212',
+    bankNameLines: [
+      'SLOVENSKA SPORITELNA, A.S.',
+      'TOMASIKOVA 48, BRATISLAVA, SLOVAKIA',
+    ],
+  },
+  senderSideBankDetails: {
+    accountHolderPrinted: 'Umer Draz Afzal',
+    note: 'Sender name provided for this outgoing row only',
+  },
+}
+
+/**
+ * Prior 22/12 payment — −981 EUR to MOHAMED KHECHAB at 14:18:03.
+ * Timeline clocks: 2:18 → 2:19 → 2:19 → 2:20 PM.
+ */
+export const mohamedKhechab981Transfer = {
+  id: 'tx-isfried-mohamed-khechab-981',
+  type: 'transfer',
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: true,
   isTimelineUiTest: false,
@@ -441,6 +511,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === mohamedKhechab981Transfer.id) {
+    return mohamedKhechab981Transfer
   }
   if (txId === dierKarimov380Transfer.id) {
     return dierKarimov380Transfer
