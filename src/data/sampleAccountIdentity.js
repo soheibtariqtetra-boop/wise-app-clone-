@@ -5,9 +5,8 @@
  * AccountDetailsEURScreen03 Name, AccountBalanceEURScreen01 (via mockEurAccount),
  * GBP account Name.
  *
- * Prototype identity from the 21/12/2026 Rascol Michel sender details.
- * EUR IBAN keeps the prior BE prefix/body; only the last 6 digits were
- * replaced with the last 6 digits of account no. 09015616019.
+ * Prototype identity from the 22/12/2026 Isfried Knoller sender details.
+ * EUR IBAN / BIC from the same confirmation BANK DETAILS block.
  */
 
 import { getLoginAvatarInitial } from './authSession.js'
@@ -27,14 +26,14 @@ export function getTwoLetterInitials(fullName) {
 }
 
 /**
- * Prototype test account — RASCOL MICHEL (21/12/2026 sender details).
+ * Prototype test account — Isfried Knoller (22/12/2026 sender details).
  */
 export const sampleAccountIdentity = {
   isPrototypeTestAccount: true,
-  fullName: 'RASCOL MICHEL',
+  fullName: 'Isfried Knoller',
   /** ProfileScreen stacked display (newline separates lines). */
-  profileName: 'RASCOL\nMICHEL',
-  handle: '@RascolMichel',
+  profileName: 'ISFRIED\nKNOLLER',
+  handle: '@IsfriedKnoller',
   // LoginScreen01 UI masking (Figma 15-asterisk pattern)
   // Email not provided with this sender — keep last authorized login email.
   // humairaamc26@gmail.com → h***************6@gmail.com
@@ -53,19 +52,20 @@ sampleAccountIdentity.loginAvatarInitial = getLoginAvatarInitial(sampleAccountId
 
 /**
  * EUR account details for AccountDetailsEURScreen03 / EUR IBAN pill.
- * IBAN last 6 digits replaced from account no. 09015616019 → 616019.
- * BIC unchanged (not provided with this sender).
+ * IBAN / BIC from 22/12/2026 confirmation BANK DETAILS.
+ * Bank street address not provided — keep last authorized postal lines.
  */
 export const authorizedReceivingEurAccount = {
   accountName: sampleAccountIdentity.fullName,
-  iban: 'BE58903014616019',
-  ibanDisplay: 'BE58 9030 1461 6019',
+  iban: 'DE75230901420005698014',
+  ibanDisplay: 'DE75 2309 0142 0005 6980 14',
   ibanDisplayIsPlaceholder: false,
-  swiftBic: 'TRWIBEB1XXX',
+  swiftBic: 'GENODEF1HLU',
   bankAddressLines: [
+    'Volksbank Lübeck',
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
     'United Kingdom',
   ],
-  sourceDocument: '21/12/2026 Rascol Michel sender details',
+  sourceDocument: '22/12/2026 Isfried Knoller sender details',
 }

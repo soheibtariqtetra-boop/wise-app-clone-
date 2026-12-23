@@ -14,7 +14,8 @@ import {
   authorizedReceivingEurAccount,
 } from './sampleAccountIdentity.js'
 import {
-  eurInteractiveTestTransaction as dierKarimov380Transfer,
+  eurInteractiveTestTransaction as mohamedKhechab981Transfer,
+  dierKarimov380Transfer,
   dierKarimov447Transfer,
   dierKarimov450Transfer,
   adamJanuszkaImportTransfer,
@@ -441,6 +442,7 @@ export const mockFullTransactions = [
   {
     "dateGroup": "Tuesday, December 22",
     "transactions": [
+      mohamedKhechab981Transfer,
       dierKarimov380Transfer,
       dierKarimov447Transfer,
       dierKarimov450Transfer

@@ -1,9 +1,9 @@
 /**
  * Interactive EUR transfers for AccountBalanceEURScreen — 22/12/2026.
  *
- * Sender: RASCOL MICHEL
- * Recipient: Dier Karimov / ERSTE BANK (Austria)
- * No confirmation PDF. Transfer numbers and recipient BIC are display placeholders.
+ * Latest: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
+ * Prior: Rascol Michel → Dier Karimov (380 / 447 / 450).
+ * No confirmation PDF for Mohamed. Recipient BIC and transfer number not provided.
  *
  * Prior imports (Adam 1493, Carolin 4476, Rolf 3931, Abdel 873) kept below.
  */
@@ -13,8 +13,10 @@ import { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAc
 const DATE_LABEL = 'Tuesday, December 22'
 const RECIPIENT_FULL = 'DIER KARIMOV'
 const RECIPIENT_TITLE = 'Dier Karimov'
-const SENDER_ACCOUNT_NAME = `${sampleAccountIdentity.fullName}'s`
+const HISTORICAL_RASCOL_SENDER = "RASCOL MICHEL's"
 const HISTORICAL_UMER_SENDER = "Umer Draz Afzal's"
+const HISTORICAL_RASCOL_IBAN = 'BE58 9030 1461 6019'
+const HISTORICAL_RASCOL_BIC = 'TRWIBEB1XXX'
 
 /** Display-only placeholder BIC — not a verified Erste Bank routing code. */
 const DIER_KARIMOV_PLACEHOLDER_BIC = 'BOEEAT74XXX'
@@ -63,7 +65,7 @@ function buildDierKarimovTransfer({
     pdfTransferReferencePrinted: transactionNumber,
     bankingPartnerReference: undefined,
     recipientReceivedLabel: `${RECIPIENT_FULL} received`,
-    senderAccountName: SENDER_ACCOUNT_NAME,
+    senderAccountName: HISTORICAL_RASCOL_SENDER,
     // Only the user-provided start/end clocks — no invented intermediate times.
     timelineTimestamp: setup,
     timelineSetupTimestamp: setup,
@@ -80,24 +82,90 @@ function buildDierKarimovTransfer({
       bankNameLines: ['ERSTE BANK (Austria)'],
     },
     senderSideBankDetails: {
-      iban: authorizedReceivingEurAccount.ibanDisplay,
-      swiftBic: authorizedReceivingEurAccount.swiftBic,
-      accountHolderPrinted: sampleAccountIdentity.fullName,
+      iban: HISTORICAL_RASCOL_IBAN,
+      swiftBic: HISTORICAL_RASCOL_BIC,
+      accountHolderPrinted: 'RASCOL MICHEL',
       accountNumber: '09015616019',
       note: 'Sender account no. 09015616019; IBAN last 6 digits replaced only',
     },
   }
 }
 
-/** Newest of the three 22/12 payments — €380, 11:10 to 11:19 AM. */
-export const eurInteractiveTestTransaction = buildDierKarimovTransfer({
+const MOHAMED_DATE_LABEL = 'Tuesday, December 22'
+const MOHAMED_CLOCK = '2:18 PM'
+const MOHAMED_STAMP = `${MOHAMED_DATE_LABEL} at ${MOHAMED_CLOCK}`
+
+/**
+ * Latest 22/12 payment — −981 EUR to MOHAMED KHECHAB at 14:18:03.
+ * Instant transfer: only the provided clock is shown.
+ */
+export const eurInteractiveTestTransaction = {
+  id: 'tx-isfried-mohamed-khechab-981',
+  type: 'transfer',
+  isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: true,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  isStatementImport: false,
+  title: 'MOHAMED KHECHAB',
+  displayName: 'MOHAMED KHECHAB',
+  fullRecipientName: 'MOHAMED KHECHAB',
+  compactRecipientName: 'MOHAMED KHECHAB',
+  listDisplayName: 'MOHAMED KHECHAB',
+  titleColor: '#F3F5F1',
+  amount: '-981 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: MOHAMED_DATE_LABEL,
+  date: MOHAMED_DATE_LABEL,
+  dateStr: '2026-12-22T14:18:03+00:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -981,
+  createdAtSource: 'December 22, 2026 14:18:03',
+  fundedAtSource: 'December 22, 2026 14:18:03',
+  paidOutAtSource: 'December 22, 2026',
+  // Transfer number not provided.
+  transactionNumber: undefined,
+  pdfTransferReferencePrinted: undefined,
+  bankingPartnerReference: undefined,
+  paymentReference: undefined,
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'MOHAMED KHECHAB received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: MOHAMED_STAMP,
+  timelineSetupTimestamp: MOHAMED_STAMP,
+  timelineFundedTimestamp: MOHAMED_STAMP,
+  timelinePayoutTimestamp: MOHAMED_STAMP,
+  timelineCompletionTimestamp: MOHAMED_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 981 EUR to MOHAMED KHECHAB.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Mohamed Khechab',
+    accountHolderName: 'Mohamed Khechab',
+    // Recipient BIC / bank name not provided.
+    swiftBic: undefined,
+    iban: 'NL66 CLRB 0050 3857 01',
+    bankNameLines: undefined,
+  },
+  senderSideBankDetails: {
+    iban: authorizedReceivingEurAccount.ibanDisplay,
+    swiftBic: authorizedReceivingEurAccount.swiftBic,
+    accountHolderPrinted: sampleAccountIdentity.fullName,
+    note: 'Sender BANK DETAILS from 22/12/2026 confirmation',
+  },
+}
+
+/** Prior 22/12 payment — €380, 11:10 to 11:19 AM. */
+export const dierKarimov380Transfer = buildDierKarimovTransfer({
   id: 'tx-rascol-dier-karimov-380',
   amountMajor: 380,
   startClock: '11:10 AM',
   endClock: '11:19 AM',
   startIso: '2026-12-22T11:10:00+00:00',
   sourceOrder: 0,
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   transactionNumber: '#2475851621',
 })
 
@@ -369,6 +437,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === dierKarimov380Transfer.id) {
+    return dierKarimov380Transfer
   }
   if (txId === dierKarimov447Transfer.id) {
     return dierKarimov447Transfer
