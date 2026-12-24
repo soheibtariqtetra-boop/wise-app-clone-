@@ -5,8 +5,12 @@
  * AccountDetailsEURScreen03 Name, AccountBalanceEURScreen01 (via mockEurAccount),
  * GBP account Name.
  *
- * Prototype identity from the 22/12/2026 Isfried Knoller sender details.
- * EUR IBAN / BIC from the same confirmation BANK DETAILS block.
+ * Prototype identity from the 24/12/2026 confirmation "Your details":
+ * Umer Draz Afzal.
+ * EUR receiving banking fields from the same confirmation "Paid out from".
+ *
+ * Note: confirmation also prints "Umar Draz Afzal" on Amount paid / Paid out from Name.
+ * Shared prototype identity uses "Your details" spelling: Umer Draz Afzal.
  */
 
 import { getLoginAvatarInitial } from './authSession.js'
@@ -26,20 +30,20 @@ export function getTwoLetterInitials(fullName) {
 }
 
 /**
- * Prototype test account — Isfried Knoller (22/12/2026 sender details).
+ * Prototype test account — Umer Draz Afzal (24/12/2026 confirmation).
  */
 export const sampleAccountIdentity = {
   isPrototypeTestAccount: true,
-  fullName: 'Isfried Knoller',
+  fullName: 'Umer Draz Afzal',
   /** ProfileScreen stacked display (newline separates lines). */
-  profileName: 'ISFRIED\nKNOLLER',
-  handle: '@IsfriedKnoller',
+  profileName: 'UMER DRAZ\nAFZAL',
+  handle: '@UmerDrazAfzal',
   // LoginScreen01 UI masking (Figma 15-asterisk pattern)
-  // Email not provided with this sender — keep last authorized login email.
+  // Email not printed on this confirmation — keep last authorized login email.
   // humairaamc26@gmail.com → h***************6@gmail.com
   email: 'humairaamc26@gmail.com',
   membershipNumber: 'P101684505',
-  /** Address not provided with this sender — keep last authorized postal lines. */
+  /** Personal postal from 24/12/2026 confirmation Your details address. */
   personalAddressLines: [
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
@@ -52,20 +56,19 @@ sampleAccountIdentity.loginAvatarInitial = getLoginAvatarInitial(sampleAccountId
 
 /**
  * EUR account details for AccountDetailsEURScreen03 / EUR IBAN pill.
- * IBAN / BIC from 22/12/2026 confirmation BANK DETAILS.
- * Bank street address not provided — keep last authorized postal lines.
+ * Banking identifiers from 24/12/2026 confirmation "Paid out from".
+ * Holder name follows selected prototype identity (Your details: Umer Draz Afzal).
  */
 export const authorizedReceivingEurAccount = {
   accountName: sampleAccountIdentity.fullName,
-  iban: 'DE75230901420005698014',
-  ibanDisplay: 'DE75 2309 0142 0005 6980 14',
+  iban: 'BE58903014911979',
+  ibanDisplay: 'BE58 9030 1491 1979',
   ibanDisplayIsPlaceholder: false,
-  swiftBic: 'GENODEF1HLU',
+  swiftBic: 'TRWIBEB1XXX',
   bankAddressLines: [
-    'Volksbank Lübeck',
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
     'United Kingdom',
   ],
-  sourceDocument: '22/12/2026 Isfried Knoller sender details',
+  sourceDocument: '24/12/2026 Roman Suslikov confirmation',
 }

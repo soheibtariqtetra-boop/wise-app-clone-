@@ -10,6 +10,47 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source: 24/12/2026 confirmation screenshot (no PDF file provided).
+   * Sender Umer Draz Afzal → Roman Suslikov, −874 EUR.
+   * Confirmation prints Umar on Amount paid / Paid out from Name.
+   * BST on December 24 flagged (UK winter is GMT).
+   */
+  'import-2412-umer-roman-874': {
+    verified: false,
+    sourceFileName: '24/12/2026 confirmation screenshot',
+    privateStoragePath: null,
+    publicConfirmationPath: null,
+    linkedTransactionId: 'tx-import-roman-suslikov-874',
+    extracted: {
+      senderName: 'Umer Draz Afzal',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Roman Suslikov',
+      amountMajor: 874.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 24, 2026 04:35:58 BST',
+      fundedAtSource: 'December 24, 2026 04:41:25 BST',
+      paidOutAtSource: 'December 24, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2475856935',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'UMER DRAZ AFZAL',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Umar Draz Afzal',
+      recipientBankName: 'BANCO BILBAO VIZCAYA ARGENTARIA',
+      recipientIban: 'ES56 0182 5319 7402 0820 2581',
+      recipientBic: 'BBVAESMMXXX',
+    },
+  },
+
+  /**
    * Source file: 1493.pdf
    * Local private copy: scratch/private-reference/1493_PRIVATE.pdf
    * Sender Umer Draz Afzal → Adam Januszka, −1,493 EUR.

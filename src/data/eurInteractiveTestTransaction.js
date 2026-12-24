@@ -1,7 +1,8 @@
 /**
  * Interactive EUR transfers for AccountBalanceEURScreen.
  *
- * Latest: Umer Draz Afzal → MATEJ SANDTNER, −1,000 EUR, 23 Dec 8:30 PM.
+ * Latest: Umer Draz Afzal → ROMAN SUSLIKOV, −874 EUR, 24 Dec 04:35:58.
+ * Prior: Umer Draz Afzal → MATEJ SANDTNER, −1,000 EUR, 23 Dec 8:30 PM.
  * Prior: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
  * Prior: Rascol Michel → Dier Karimov (380 / 447 / 450).
  * No confirmation PDF for Matej or Mohamed.
@@ -104,15 +105,86 @@ const MATEJ_FUNDED_STAMP = `${MATEJ_DATE_LABEL} at 8:32 PM`
 const MATEJ_PAYOUT_STAMP = `${MATEJ_DATE_LABEL} at 8:34 PM`
 const MATEJ_COMPLETE_STAMP = `${MATEJ_DATE_LABEL} at 8:36 PM`
 
+const ROMAN_DATE_LABEL = 'Thursday, December 24'
+const ROMAN_SETUP_STAMP = `${ROMAN_DATE_LABEL} at 04:35 AM`
+const ROMAN_FUNDED_STAMP = `${ROMAN_DATE_LABEL} at 04:37 AM`
+const ROMAN_PAYOUT_STAMP = `${ROMAN_DATE_LABEL} at 04:39 AM`
+const ROMAN_COMPLETE_STAMP = `${ROMAN_DATE_LABEL} at 04:41 AM`
+
 /**
- * Latest 23/12 outgoing — −1,000 EUR to MATEJ SANDTNER at 8:30 PM.
+ * Latest 24/12 outgoing — −874 EUR to ROMAN SUSLIKOV.
+ * Source clocks: created 04:35:58 BST, funded 04:41:25 BST.
+ * UI timeline: 04:35 → 04:37 → 04:39 → 04:41 AM.
+ * No confirmation PDF attached (screenshot source only).
+ */
+export const eurInteractiveTestTransaction = {
+  id: 'tx-import-roman-suslikov-874',
+  type: 'transfer',
+  isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: false,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  importKey: 'import-2412-umer-roman-874',
+  isStatementImport: false,
+  title: 'ROMAN SUSLIKOV',
+  displayName: 'ROMAN SUSLIKOV',
+  fullRecipientName: 'ROMAN SUSLIKOV',
+  compactRecipientName: 'ROMAN SUSLIKOV',
+  listDisplayName: 'ROMAN SUSLIKOV',
+  titleColor: '#F3F5F1',
+  amount: '-874 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: ROMAN_DATE_LABEL,
+  date: ROMAN_DATE_LABEL,
+  dateStr: '2026-12-24T04:35:58+00:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -874,
+  createdAtSource: 'December 24, 2026 04:35:58 BST',
+  fundedAtSource: 'December 24, 2026 04:41:25 BST',
+  paidOutAtSource: 'December 24, 2026',
+  decemberBstDiscrepancy: true,
+  transactionNumber: '#2475856935',
+  pdfTransferReferencePrinted: '#2475856935',
+  bankingPartnerReference: 'GW26100723803737',
+  membershipNumberPrinted: 'P101684505',
+  paymentReference: 'UMER DRAZ AFZAL',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'ROMAN SUSLIKOV received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: ROMAN_SETUP_STAMP,
+  timelineSetupTimestamp: ROMAN_SETUP_STAMP,
+  timelineFundedTimestamp: ROMAN_FUNDED_STAMP,
+  timelinePayoutTimestamp: ROMAN_PAYOUT_STAMP,
+  timelineCompletionTimestamp: ROMAN_COMPLETE_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 874 EUR to ROMAN SUSLIKOV.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Roman Suslikov',
+    accountHolderName: 'Roman Suslikov',
+    swiftBic: 'BBVAESMMXXX',
+    iban: 'ES56 0182 5319 7402 0820 2581',
+    bankNameLines: ['BANCO BILBAO VIZCAYA ARGENTARIA'],
+  },
+  senderSideBankDetails: {
+    iban: 'BE58 9030 1491 1979',
+    swiftBic: 'TRWIBEB1XXX',
+    accountHolderPrinted: 'Umar Draz Afzal',
+    note: 'Paid-out-from identifiers from 24/12/2026 confirmation — confirmation prints Umar on this block',
+  },
+}
+
+/**
+ * Prior 23/12 outgoing — −1,000 EUR to MATEJ SANDTNER at 8:30 PM.
  * Sender on this row: Umer Draz Afzal.
  * Recipient IBAN provided; bank / BIC / transfer number are display placeholders.
  */
-export const eurInteractiveTestTransaction = {
+export const matejSandtner1000Transfer = {
   id: 'tx-umer-matej-sandtner-1000',
   type: 'transfer',
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: true,
   isTimelineUiTest: false,
@@ -511,6 +583,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === matejSandtner1000Transfer.id) {
+    return matejSandtner1000Transfer
   }
   if (txId === mohamedKhechab981Transfer.id) {
     return mohamedKhechab981Transfer

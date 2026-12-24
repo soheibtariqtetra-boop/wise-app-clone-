@@ -14,7 +14,8 @@ import {
   authorizedReceivingEurAccount,
 } from './sampleAccountIdentity.js'
 import {
-  eurInteractiveTestTransaction as matejSandtner1000Transfer,
+  eurInteractiveTestTransaction as romanSuslikov874Transfer,
+  matejSandtner1000Transfer,
   mohamedKhechab981Transfer,
   dierKarimov380Transfer,
   dierKarimov447Transfer,
@@ -441,6 +442,12 @@ export const horizonBusinessOutgoing = {
 
 // Full transaction history grouped by date
 export const mockFullTransactions = [
+  {
+    "dateGroup": "Thursday, December 24",
+    "transactions": [
+      romanSuslikov874Transfer
+    ]
+  },
   {
     "dateGroup": "Wednesday, December 23",
     "transactions": [
