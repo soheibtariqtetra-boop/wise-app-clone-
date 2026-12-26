@@ -31,6 +31,10 @@
  * adam-januszka-source.pdf — 1493.pdf
  * (Umer Draz Afzal → Adam Januszka, −1,493 EUR).
  * Private copy: scratch/private-reference/1493_PRIVATE.pdf.
+ *
+ * tobias-trageiser-source.pdf — 1819.pdf
+ * (Umer Draz Afzal → Tobias Trageiser, −1,819 EUR).
+ * Private copy: scratch/private-reference/1819_PRIVATE.pdf.
  */
 export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-transfer-jose-antonio-maldonado': '/confirmations/lucas-confirmation.pdf',
@@ -42,6 +46,7 @@ export const TRANSFER_CONFIRMATION_PDFS = {
   'tx-import-rolf-schneider-3931': '/confirmations/rolf-schneider-source.pdf',
   'tx-import-carolin-christina-schuberth-4476': '/confirmations/carolin-christina-schuberth-source.pdf',
   'tx-import-adam-januszka-1493': '/confirmations/adam-januszka-source.pdf',
+  'tx-import-tobias-trageiser-1819': '/confirmations/tobias-trageiser-source.pdf',
 }
 
 export function getTransferConfirmationPdfPath(transactionId) {

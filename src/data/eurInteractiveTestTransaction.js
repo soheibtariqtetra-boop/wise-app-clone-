@@ -1,7 +1,8 @@
 /**
  * Interactive EUR transfers for AccountBalanceEURScreen.
  *
- * Latest: Umer Draz Afzal → ROMAN SUSLIKOV, −874 EUR, 24 Dec 04:35:58.
+ * Latest: Umer Draz Afzal → TOBIAS TRAGEISER, −1,819 EUR, 26 Dec 01:10:58.
+ * Prior: Umer Draz Afzal → ROMAN SUSLIKOV, −874 EUR, 24 Dec 04:35:58.
  * Prior: Umer Draz Afzal → MATEJ SANDTNER, −1,000 EUR, 23 Dec 8:30 PM.
  * Prior: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
  * Prior: Rascol Michel → Dier Karimov (380 / 447 / 450).
@@ -111,16 +112,87 @@ const ROMAN_FUNDED_STAMP = `${ROMAN_DATE_LABEL} at 04:37 AM`
 const ROMAN_PAYOUT_STAMP = `${ROMAN_DATE_LABEL} at 04:39 AM`
 const ROMAN_COMPLETE_STAMP = `${ROMAN_DATE_LABEL} at 04:41 AM`
 
+const TOBIAS_DATE_LABEL = 'Saturday, December 26'
+const TOBIAS_SETUP_STAMP = `${TOBIAS_DATE_LABEL} at 01:10 AM`
+const TOBIAS_FUNDED_STAMP = `${TOBIAS_DATE_LABEL} at 01:12 AM`
+const TOBIAS_PAYOUT_STAMP = `${TOBIAS_DATE_LABEL} at 01:14 AM`
+const TOBIAS_COMPLETE_STAMP = `${TOBIAS_DATE_LABEL} at 01:16 AM`
+
 /**
- * Latest 24/12 outgoing — −874 EUR to ROMAN SUSLIKOV.
+ * Latest 26/12 outgoing — −1,819 EUR to TOBIAS TRAGEISER.
+ * Source clocks: created 01:10:58 BST, funded 01:16:25 BST.
+ * UI timeline: 01:10 → 01:12 → 01:14 → 01:16 AM.
+ * Confirmation: public/confirmations/tobias-trageiser-source.pdf
+ */
+export const eurInteractiveTestTransaction = {
+  id: 'tx-import-tobias-trageiser-1819',
+  type: 'transfer',
+  isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: false,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  importKey: 'import-1819-umer-tobias-1819',
+  isStatementImport: false,
+  title: 'TOBIAS TRAGEISER',
+  displayName: 'TOBIAS TRAGEISER',
+  fullRecipientName: 'TOBIAS TRAGEISER',
+  compactRecipientName: 'TOBIAS TRAGEISER',
+  listDisplayName: 'TOBIAS TRAGEISER',
+  titleColor: '#F3F5F1',
+  amount: '-1,819 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: TOBIAS_DATE_LABEL,
+  date: TOBIAS_DATE_LABEL,
+  dateStr: '2026-12-26T01:10:58+00:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -1819,
+  createdAtSource: 'December 26, 2026 01:10:58 BST',
+  fundedAtSource: 'December 26, 2026 01:16:25 BST',
+  paidOutAtSource: 'December 26, 2026',
+  decemberBstDiscrepancy: true,
+  transactionNumber: '#2475854637',
+  pdfTransferReferencePrinted: '#2475854637',
+  bankingPartnerReference: 'GW26100723803737',
+  membershipNumberPrinted: 'P101684505',
+  paymentReference: 'UMER DRAZ AFZAL',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'TOBIAS TRAGEISER received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: TOBIAS_SETUP_STAMP,
+  timelineSetupTimestamp: TOBIAS_SETUP_STAMP,
+  timelineFundedTimestamp: TOBIAS_FUNDED_STAMP,
+  timelinePayoutTimestamp: TOBIAS_PAYOUT_STAMP,
+  timelineCompletionTimestamp: TOBIAS_COMPLETE_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 1,819 EUR to TOBIAS TRAGEISER.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Tobias Trageiser',
+    accountHolderName: 'Tobias Trageiser',
+    swiftBic: 'BYLADEM1001',
+    iban: 'DE46 1203 0000 1201 0774 58',
+    bankNameLines: ['Deutsche Kreditbank Berlin'],
+  },
+  senderSideBankDetails: {
+    iban: 'BE58 9030 1491 1979',
+    swiftBic: 'TRWIBEB1XXX',
+    accountHolderPrinted: 'Umar Draz Afzal',
+    note: 'Paid-out-from identifiers from 1819.pdf — PDF prints Umar on this block',
+  },
+}
+
+/**
+ * Prior 24/12 outgoing — −874 EUR to ROMAN SUSLIKOV.
  * Source clocks: created 04:35:58 BST, funded 04:41:25 BST.
  * UI timeline: 04:35 → 04:37 → 04:39 → 04:41 AM.
  * No confirmation PDF attached (screenshot source only).
  */
-export const eurInteractiveTestTransaction = {
+export const romanSuslikov874Transfer = {
   id: 'tx-import-roman-suslikov-874',
   type: 'transfer',
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: false,
   isTimelineUiTest: false,
@@ -583,6 +655,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === romanSuslikov874Transfer.id) {
+    return romanSuslikov874Transfer
   }
   if (txId === matejSandtner1000Transfer.id) {
     return matejSandtner1000Transfer

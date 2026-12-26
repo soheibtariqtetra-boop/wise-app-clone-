@@ -5,11 +5,11 @@
  * AccountDetailsEURScreen03 Name, AccountBalanceEURScreen01 (via mockEurAccount),
  * GBP account Name.
  *
- * Prototype identity from the 24/12/2026 confirmation "Your details":
+ * Prototype identity from 1819.pdf "Your details":
  * Umer Draz Afzal.
- * EUR receiving banking fields from the same confirmation "Paid out from".
+ * EUR receiving banking fields from 1819.pdf "Paid out from".
  *
- * Note: confirmation also prints "Umar Draz Afzal" on Amount paid / Paid out from Name.
+ * Note: PDF also prints "Umar Draz Afzal" on Amount paid / Paid out from Name.
  * Shared prototype identity uses "Your details" spelling: Umer Draz Afzal.
  */
 
@@ -30,7 +30,7 @@ export function getTwoLetterInitials(fullName) {
 }
 
 /**
- * Prototype test account — Umer Draz Afzal (24/12/2026 confirmation).
+ * Prototype test account — Umer Draz Afzal (1819.pdf).
  */
 export const sampleAccountIdentity = {
   isPrototypeTestAccount: true,
@@ -39,11 +39,11 @@ export const sampleAccountIdentity = {
   profileName: 'UMER DRAZ\nAFZAL',
   handle: '@UmerDrazAfzal',
   // LoginScreen01 UI masking (Figma 15-asterisk pattern)
-  // Email not printed on this confirmation — keep last authorized login email.
+  // Email not printed on 1819.pdf — keep last authorized login email.
   // humairaamc26@gmail.com → h***************6@gmail.com
   email: 'humairaamc26@gmail.com',
   membershipNumber: 'P101684505',
-  /** Personal postal from 24/12/2026 confirmation Your details address. */
+  /** Personal postal from 1819.pdf Your details address. */
   personalAddressLines: [
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
@@ -56,7 +56,7 @@ sampleAccountIdentity.loginAvatarInitial = getLoginAvatarInitial(sampleAccountId
 
 /**
  * EUR account details for AccountDetailsEURScreen03 / EUR IBAN pill.
- * Banking identifiers from 24/12/2026 confirmation "Paid out from".
+ * Banking identifiers from 1819.pdf "Paid out from".
  * Holder name follows selected prototype identity (Your details: Umer Draz Afzal).
  */
 export const authorizedReceivingEurAccount = {
@@ -70,5 +70,5 @@ export const authorizedReceivingEurAccount = {
     'Essex, RM6 6AX',
     'United Kingdom',
   ],
-  sourceDocument: '24/12/2026 Roman Suslikov confirmation',
+  sourceDocument: '1819.pdf',
 }

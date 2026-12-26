@@ -10,6 +10,48 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source file: 1819.pdf
+   * Local private copy: scratch/private-reference/1819_PRIVATE.pdf
+   * Sender Umer Draz Afzal → Tobias Trageiser, −1,819 EUR.
+   * PDF prints Umar on Amount paid / Paid out from Name.
+   * BST on December 26 flagged (UK winter is GMT).
+   */
+  'import-1819-umer-tobias-1819': {
+    verified: false,
+    sourceFileName: '1819.pdf',
+    privateStoragePath: 'scratch/private-reference/1819_PRIVATE.pdf',
+    publicConfirmationPath: 'public/confirmations/tobias-trageiser-source.pdf',
+    linkedTransactionId: 'tx-import-tobias-trageiser-1819',
+    extracted: {
+      senderName: 'Umer Draz Afzal',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Tobias Trageiser',
+      amountMajor: 1819.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 26, 2026 01:10:58 BST',
+      fundedAtSource: 'December 26, 2026 01:16:25 BST',
+      paidOutAtSource: 'December 26, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2475854637',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'UMER DRAZ AFZAL',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Umar Draz Afzal',
+      recipientBankName: 'Deutsche Kreditbank Berlin',
+      recipientIban: 'DE46 1203 0000 1201 0774 58',
+      recipientBic: 'BYLADEM1001',
+    },
+  },
+
+  /**
    * Source: 24/12/2026 confirmation screenshot (no PDF file provided).
    * Sender Umer Draz Afzal → Roman Suslikov, −874 EUR.
    * Confirmation prints Umar on Amount paid / Paid out from Name.
