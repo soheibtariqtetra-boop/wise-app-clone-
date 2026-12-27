@@ -1,18 +1,19 @@
 /**
  * Interactive EUR transfers for AccountBalanceEURScreen.
  *
- * Latest: Zain Ul Abideen → TINA BOZNIK, −2,146 EUR, 26 Dec 04:35:58.
+ * Latest: Uwe Reiner → KONSTANTIN ILIOPOL, −1,000 EUR, 26 Dec 15:57:50.
+ * Prior: Zain Ul Abideen → TINA BOZNIK, −2,146 EUR, 26 Dec 04:35:58.
  * Prior: Umer Draz Afzal → TOBIAS TRAGEISER, −1,819 EUR, 26 Dec 01:10:58.
  * Prior: Umer Draz Afzal → ROMAN SUSLIKOV, −874 EUR, 24 Dec 04:35:58.
  * Prior: Umer Draz Afzal → MATEJ SANDTNER, −1,000 EUR, 23 Dec 8:30 PM.
  * Prior: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
  * Prior: Rascol Michel → Dier Karimov (380 / 447 / 450).
- * No confirmation PDF for Matej or Mohamed.
+ * No confirmation PDF for Konstantin, Matej, or Mohamed.
  *
  * Prior imports (Adam 1493, Carolin 4476, Rolf 3931, Abdel 873) kept below.
  */
 
-import { sampleAccountIdentity } from './sampleAccountIdentity.js'
+import { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAccountIdentity.js'
 
 const DATE_LABEL = 'Tuesday, December 22'
 const RECIPIENT_FULL = 'DIER KARIMOV'
@@ -125,16 +126,87 @@ const TINA_FUNDED_STAMP = `${TINA_DATE_LABEL} at 04:37 AM`
 const TINA_PAYOUT_STAMP = `${TINA_DATE_LABEL} at 04:39 AM`
 const TINA_COMPLETE_STAMP = `${TINA_DATE_LABEL} at 04:41 AM`
 
+const KONSTANTIN_DATE_LABEL = 'Saturday, December 26'
+const KONSTANTIN_SETUP_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:57 PM`
+const KONSTANTIN_FUNDED_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:58 PM`
+const KONSTANTIN_PAYOUT_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:58 PM`
+const KONSTANTIN_COMPLETE_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:59 PM`
+
 /**
- * Latest 26/12 outgoing — −2,146 EUR to TINA BOZNIK.
+ * Latest 26/12 outgoing — −1,000 EUR to KONSTANTIN ILIOPOL at 15:57:50.
+ * Instant transfer timeline: 3:57 → 3:58 → 3:58 → 3:59 PM.
+ * Recipient BIC and transfer number not provided.
+ */
+export const eurInteractiveTestTransaction = {
+  id: 'tx-uwe-konstantin-iliopol-1000',
+  type: 'transfer',
+  isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: true,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  isStatementImport: false,
+  title: 'KONSTANTIN ILIOPOL',
+  displayName: 'KONSTANTIN ILIOPOL',
+  fullRecipientName: 'KONSTANTIN ILIOPOL',
+  compactRecipientName: 'KONSTANTIN ILIOPOL',
+  listDisplayName: 'KONSTANTIN ILIOPOL',
+  titleColor: '#F3F5F1',
+  amount: '-1,000 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: KONSTANTIN_DATE_LABEL,
+  date: KONSTANTIN_DATE_LABEL,
+  dateStr: '2026-12-26T15:57:50+00:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -1000,
+  createdAtSource: 'December 26, 2026 15:57:50',
+  fundedAtSource: 'December 26, 2026 15:57:50',
+  paidOutAtSource: 'December 26, 2026',
+  transactionNumber: undefined,
+  pdfTransferReferencePrinted: undefined,
+  bankingPartnerReference: undefined,
+  paymentReference: undefined,
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'KONSTANTIN ILIOPOL received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: KONSTANTIN_SETUP_STAMP,
+  timelineSetupTimestamp: KONSTANTIN_SETUP_STAMP,
+  timelineFundedTimestamp: KONSTANTIN_FUNDED_STAMP,
+  timelinePayoutTimestamp: KONSTANTIN_PAYOUT_STAMP,
+  timelineCompletionTimestamp: KONSTANTIN_COMPLETE_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 1,000 EUR to KONSTANTIN ILIOPOL.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Konstantin Iliopol',
+    accountHolderName: 'Konstantin Iliopol',
+    // Recipient BIC not provided.
+    swiftBic: undefined,
+    iban: 'DE08 1001 1001 2830 1387 94',
+    bankNameLines: [
+      'N26 BANK SE',
+      'VOLTAIRESTRASSE 8, BERLIN, GERMANY',
+    ],
+  },
+  senderSideBankDetails: {
+    iban: authorizedReceivingEurAccount.ibanDisplay,
+    swiftBic: authorizedReceivingEurAccount.swiftBic,
+    accountHolderPrinted: sampleAccountIdentity.fullName,
+    note: 'Sender BANK DETAILS from 26/12/2026 Uwe Reiner details',
+  },
+}
+
+/**
+ * Prior 26/12 outgoing — −2,146 EUR to TINA BOZNIK.
  * Source clocks: created 04:35:58 BST, funded 04:41:25 BST.
  * UI timeline: 04:35 → 04:37 → 04:39 → 04:41 AM.
  * No confirmation PDF attached (screenshot source only).
  */
-export const eurInteractiveTestTransaction = {
+export const tinaBoznik2146Transfer = {
   id: 'tx-import-tina-boznik-2146',
   type: 'transfer',
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: false,
   isTimelineUiTest: false,
@@ -167,7 +239,7 @@ export const eurInteractiveTestTransaction = {
   paymentReference: 'Zain Ul Abideen',
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'TINA BOZNIK received',
-  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  senderAccountName: "Zain Ul Abideen's",
   timelineTimestamp: TINA_SETUP_STAMP,
   timelineSetupTimestamp: TINA_SETUP_STAMP,
   timelineFundedTimestamp: TINA_FUNDED_STAMP,
@@ -727,6 +799,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === tinaBoznik2146Transfer.id) {
+    return tinaBoznik2146Transfer
   }
   if (txId === tobiasTrageiser1819Transfer.id) {
     return tobiasTrageiser1819Transfer

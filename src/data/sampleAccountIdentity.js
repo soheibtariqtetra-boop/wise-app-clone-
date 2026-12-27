@@ -5,12 +5,8 @@
  * AccountDetailsEURScreen03 Name, AccountBalanceEURScreen01 (via mockEurAccount),
  * GBP account Name.
  *
- * Prototype identity from the 26/12/2026 confirmation "Your details":
- * Zain Ul Abideen.
- * EUR receiving banking fields from the same confirmation "Paid out from".
- *
- * Note: confirmation also prints "Zain ul Abideen" on Paid out from Name.
- * Shared prototype identity uses "Your details" spelling: Zain Ul Abideen.
+ * Prototype identity from the 26/12/2026 Uwe Reiner sender details.
+ * EUR IBAN / BIC / bank address from the same sender block.
  */
 
 import { getLoginAvatarInitial } from './authSession.js'
@@ -30,20 +26,20 @@ export function getTwoLetterInitials(fullName) {
 }
 
 /**
- * Prototype test account — Zain Ul Abideen (26/12/2026 confirmation).
+ * Prototype test account — Uwe Reiner (26/12/2026 sender details).
  */
 export const sampleAccountIdentity = {
   isPrototypeTestAccount: true,
-  fullName: 'Zain Ul Abideen',
+  fullName: 'Uwe Reiner',
   /** ProfileScreen stacked display (newline separates lines). */
-  profileName: 'ZAIN UL\nABIDEEN',
-  handle: '@ZainUlAbideen',
+  profileName: 'UWE\nREINER',
+  handle: '@UweReiner',
   // LoginScreen01 UI masking (Figma 15-asterisk pattern)
-  // Email not printed on this confirmation — keep last authorized login email.
+  // Email not provided with this sender — keep last authorized login email.
   // humairaamc26@gmail.com → h***************6@gmail.com
   email: 'humairaamc26@gmail.com',
   membershipNumber: 'P101684505',
-  /** Personal postal from 26/12/2026 confirmation Your details address. */
+  /** Address not provided as a personal postal — keep last authorized postal lines. */
   personalAddressLines: [
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
@@ -56,19 +52,18 @@ sampleAccountIdentity.loginAvatarInitial = getLoginAvatarInitial(sampleAccountId
 
 /**
  * EUR account details for AccountDetailsEURScreen03 / EUR IBAN pill.
- * Banking identifiers from 26/12/2026 confirmation "Paid out from".
- * Holder name follows selected prototype identity (Your details: Zain Ul Abideen).
+ * IBAN / BIC / bank address from 26/12/2026 Uwe Reiner sender details.
  */
 export const authorizedReceivingEurAccount = {
   accountName: sampleAccountIdentity.fullName,
-  iban: 'BE58903014911979',
-  ibanDisplay: 'BE58 9030 1491 1979',
+  iban: 'DE23120965970006130819',
+  ibanDisplay: 'DE23 1209 6597 0006 1308 19',
   ibanDisplayIsPlaceholder: false,
-  swiftBic: 'TRWIBEB1XXX',
+  swiftBic: 'GENODEF1S10',
   bankAddressLines: [
-    'Office 2587 321-323 High Road, Chadwell Health',
-    'Essex, RM6 6AX',
-    'United Kingdom',
+    'SPARDA-BANK BERLIN',
+    'Storkower Strasse 101 A',
+    'Berlin, Germany',
   ],
-  sourceDocument: '26/12/2026 Tina Boznik confirmation',
+  sourceDocument: '26/12/2026 Uwe Reiner sender details',
 }
