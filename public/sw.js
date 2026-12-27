@@ -20,7 +20,7 @@
  * • skipWaiting()   → new worker activates immediately, no tab-close needed
  * • clients.claim() → new worker controls all open tabs immediately
  * • activate        → deletes ALL old application caches (anything ≠ CACHE_NAME)
- * • CACHE_NAME      → bump ONLY when the cache schema itself changes, NOT every deploy
+ * • CACHE_NAME      → bump when cache schema or stored responses must be discarded
  *
  * WHY FUTURE DEPLOYS WORK WITHOUT A CACHE_NAME BUMP
  * ─────────────────────────────────────────────────
@@ -29,10 +29,12 @@
  * filenames. Those are not in the old cache → fetched fresh → new build lands.
  * No cache-version bump needed for normal application code updates.
  *
- * CACHE_NAME bump is only required if the caching *logic* or *schema* changes.
+ * CACHE_NAME bump is required when caching logic changes or when previously
+ * stored responses may be invalid. v3 discards v2 entries that cached the SPA
+ * HTML shell as if it were a hashed image/JS/CSS asset.
  */
 
-const CACHE_NAME = 'wise-pwa-v2';
+const CACHE_NAME = 'wise-pwa-v3';
 
 // Minimal app-shell to pre-cache: only the HTML fallback.
 // Hashed assets are cached lazily on first request.
@@ -137,17 +139,40 @@ async function networkFirstNavigation(request) {
 }
 
 /**
+ * Hashed Vite files must never be cached or replayed as HTML.
+ * A missing /assets/*.png currently used to fall through to index.html,
+ * and cache-first then kept serving that HTML as a broken image.
+ */
+function isCacheableAssetResponse(request, response) {
+  if (!response || !response.ok) return false;
+  const type = (response.headers.get('content-type') || '').toLowerCase();
+  if (!type || type.includes('text/html')) return false;
+
+  const path = new URL(request.url).pathname.toLowerCase();
+  if (/\.(png|jpe?g|gif|webp|ico)$/.test(path)) return type.startsWith('image/');
+  if (path.endsWith('.svg')) return type.includes('image/') || type.includes('svg');
+  if (path.endsWith('.js')) return type.includes('javascript') || type.includes('ecmascript');
+  if (path.endsWith('.css')) return type.includes('css');
+  if (/\.(woff2?|ttf|otf)$/.test(path)) return type.includes('font') || type.includes('octet-stream');
+  return true;
+}
+
+/**
  * CACHE FIRST — for immutable hashed Vite assets.
- * Serves from cache instantly if present.
- * Fetches and caches on first miss.
+ * Serves from cache instantly if the stored response is a real asset.
+ * Invalid cached HTML is discarded and fetched again.
  */
 async function cacheFirstAsset(request) {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached && isCacheableAssetResponse(request, cached)) return cached;
+  if (cached) await cache.delete(request);
+
   try {
     const networkResponse = await fetch(request);
-    cache.put(request, networkResponse.clone());
+    if (isCacheableAssetResponse(request, networkResponse)) {
+      cache.put(request, networkResponse.clone());
+    }
     return networkResponse;
   } catch {
     // Asset not cached and network failed — nothing we can do.

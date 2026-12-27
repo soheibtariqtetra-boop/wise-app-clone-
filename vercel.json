@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|icons/|confirmations/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
