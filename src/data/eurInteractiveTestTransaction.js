@@ -135,7 +135,8 @@ const KONSTANTIN_COMPLETE_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:59 PM`
 /**
  * Latest 26/12 outgoing — −1,000 EUR to KONSTANTIN ILIOPOL at 15:57:50.
  * Instant transfer timeline: 3:57 → 3:58 → 3:58 → 3:59 PM.
- * Recipient BIC and transfer number not provided.
+ * Recipient BIC NTSBDEB1XXX supplied after the first add.
+ * Transfer number is a display-only 10-digit placeholder matching prior transfers.
  */
 export const eurInteractiveTestTransaction = {
   id: 'tx-uwe-konstantin-iliopol-1000',
@@ -164,8 +165,8 @@ export const eurInteractiveTestTransaction = {
   createdAtSource: 'December 26, 2026 15:57:50',
   fundedAtSource: 'December 26, 2026 15:57:50',
   paidOutAtSource: 'December 26, 2026',
-  transactionNumber: undefined,
-  pdfTransferReferencePrinted: undefined,
+  transactionNumber: '#2475863814',
+  pdfTransferReferencePrinted: '#2475863814',
   bankingPartnerReference: undefined,
   paymentReference: undefined,
   feesLabel: '0.00 EUR',
@@ -181,8 +182,7 @@ export const eurInteractiveTestTransaction = {
   recipientBankDetails: {
     bankDetailsHeadingName: 'Konstantin Iliopol',
     accountHolderName: 'Konstantin Iliopol',
-    // Recipient BIC not provided.
-    swiftBic: undefined,
+    swiftBic: 'NTSBDEB1XXX',
     iban: 'DE08 1001 1001 2830 1387 94',
     bankNameLines: [
       'N26 BANK SE',
