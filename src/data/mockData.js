@@ -14,7 +14,8 @@ import {
   authorizedReceivingEurAccount,
 } from './sampleAccountIdentity.js'
 import {
-  eurInteractiveTestTransaction as tobiasTrageiser1819Transfer,
+  eurInteractiveTestTransaction as tinaBoznik2146Transfer,
+  tobiasTrageiser1819Transfer,
   romanSuslikov874Transfer,
   matejSandtner1000Transfer,
   mohamedKhechab981Transfer,
@@ -315,7 +316,7 @@ export const muhammadShahanAfzalKhanImportTransfer = {
 
 // Demo/sample outgoing (−1,013 EUR). Synthetic recipient display: OLIVER BENNETT.
 // Do not rewrite PDF sender or bank identifiers. Not posted to active sample ledger.
-// Internal id/PDF key unchanged. Profile account holder (Umer Draz Afzal) is separate.
+// Internal id/PDF key unchanged. Profile account holder (Zain Ul Abideen) is separate.
 export const viktorCherniavskyiDemoTransfer = {
   "id": "tx-demo-viktor-cherniavskyi",
   "type": "transfer",
@@ -446,6 +447,7 @@ export const mockFullTransactions = [
   {
     "dateGroup": "Saturday, December 26",
     "transactions": [
+      tinaBoznik2146Transfer,
       tobiasTrageiser1819Transfer
     ]
   },

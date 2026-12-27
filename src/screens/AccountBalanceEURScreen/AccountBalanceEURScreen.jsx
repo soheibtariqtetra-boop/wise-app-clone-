@@ -8,6 +8,7 @@ import {
 } from '../../data/eurStatementImport'
 import {
   eurInteractiveTestTransaction,
+  tobiasTrageiser1819Transfer,
   romanSuslikov874Transfer,
   matejSandtner1000Transfer,
   mohamedKhechab981Transfer,
@@ -70,6 +71,7 @@ function AccountBalanceEURScreen({ onClose, onSelectTransaction, onOpenDetails }
     ...eurStatementTransactions,
     ...eurDec23IncomingTransactions,
     eurInteractiveTestTransaction,
+    tobiasTrageiser1819Transfer,
     romanSuslikov874Transfer,
     matejSandtner1000Transfer,
     mohamedKhechab981Transfer,

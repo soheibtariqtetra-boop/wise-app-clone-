@@ -1,7 +1,8 @@
 /**
  * Interactive EUR transfers for AccountBalanceEURScreen.
  *
- * Latest: Umer Draz Afzal → TOBIAS TRAGEISER, −1,819 EUR, 26 Dec 01:10:58.
+ * Latest: Zain Ul Abideen → TINA BOZNIK, −2,146 EUR, 26 Dec 04:35:58.
+ * Prior: Umer Draz Afzal → TOBIAS TRAGEISER, −1,819 EUR, 26 Dec 01:10:58.
  * Prior: Umer Draz Afzal → ROMAN SUSLIKOV, −874 EUR, 24 Dec 04:35:58.
  * Prior: Umer Draz Afzal → MATEJ SANDTNER, −1,000 EUR, 23 Dec 8:30 PM.
  * Prior: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
@@ -11,7 +12,7 @@
  * Prior imports (Adam 1493, Carolin 4476, Rolf 3931, Abdel 873) kept below.
  */
 
-import { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAccountIdentity.js'
+import { sampleAccountIdentity } from './sampleAccountIdentity.js'
 
 const DATE_LABEL = 'Tuesday, December 22'
 const RECIPIENT_FULL = 'DIER KARIMOV'
@@ -118,16 +119,87 @@ const TOBIAS_FUNDED_STAMP = `${TOBIAS_DATE_LABEL} at 01:12 AM`
 const TOBIAS_PAYOUT_STAMP = `${TOBIAS_DATE_LABEL} at 01:14 AM`
 const TOBIAS_COMPLETE_STAMP = `${TOBIAS_DATE_LABEL} at 01:16 AM`
 
+const TINA_DATE_LABEL = 'Saturday, December 26'
+const TINA_SETUP_STAMP = `${TINA_DATE_LABEL} at 04:35 AM`
+const TINA_FUNDED_STAMP = `${TINA_DATE_LABEL} at 04:37 AM`
+const TINA_PAYOUT_STAMP = `${TINA_DATE_LABEL} at 04:39 AM`
+const TINA_COMPLETE_STAMP = `${TINA_DATE_LABEL} at 04:41 AM`
+
 /**
- * Latest 26/12 outgoing — −1,819 EUR to TOBIAS TRAGEISER.
+ * Latest 26/12 outgoing — −2,146 EUR to TINA BOZNIK.
+ * Source clocks: created 04:35:58 BST, funded 04:41:25 BST.
+ * UI timeline: 04:35 → 04:37 → 04:39 → 04:41 AM.
+ * No confirmation PDF attached (screenshot source only).
+ */
+export const eurInteractiveTestTransaction = {
+  id: 'tx-import-tina-boznik-2146',
+  type: 'transfer',
+  isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: false,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  importKey: 'import-2612-zain-tina-2146',
+  isStatementImport: false,
+  title: 'TINA BOZNIK',
+  displayName: 'TINA BOZNIK',
+  fullRecipientName: 'TINA BOZNIK',
+  compactRecipientName: 'TINA BOZNIK',
+  listDisplayName: 'TINA BOZNIK',
+  titleColor: '#F3F5F1',
+  amount: '-2,146 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: TINA_DATE_LABEL,
+  date: TINA_DATE_LABEL,
+  dateStr: '2026-12-26T04:35:58+00:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -2146,
+  createdAtSource: 'December 26, 2026 04:35:58 BST',
+  fundedAtSource: 'December 26, 2026 04:41:25 BST',
+  paidOutAtSource: 'December 26, 2026',
+  decemberBstDiscrepancy: true,
+  transactionNumber: '#2475855237',
+  pdfTransferReferencePrinted: '#2475855237',
+  bankingPartnerReference: 'GW26100723803737',
+  membershipNumberPrinted: 'P101684505',
+  paymentReference: 'Zain Ul Abideen',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'TINA BOZNIK received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: TINA_SETUP_STAMP,
+  timelineSetupTimestamp: TINA_SETUP_STAMP,
+  timelineFundedTimestamp: TINA_FUNDED_STAMP,
+  timelinePayoutTimestamp: TINA_PAYOUT_STAMP,
+  timelineCompletionTimestamp: TINA_COMPLETE_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 2,146 EUR to TINA BOZNIK.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Tina Boznik',
+    accountHolderName: 'Tina Boznik',
+    swiftBic: 'RZSTAT2G210',
+    iban: 'AT03 3621 0000 0605 3110',
+    bankNameLines: ['Raiffeisenbank'],
+  },
+  senderSideBankDetails: {
+    iban: 'BE58 9030 1491 1979',
+    swiftBic: 'TRWIBEB1XXX',
+    accountHolderPrinted: 'Zain ul Abideen',
+    note: 'Paid-out-from identifiers from 26/12/2026 confirmation — confirmation prints Zain ul Abideen on this block',
+  },
+}
+
+/**
+ * Prior 26/12 outgoing — −1,819 EUR to TOBIAS TRAGEISER.
  * Source clocks: created 01:10:58 BST, funded 01:16:25 BST.
  * UI timeline: 01:10 → 01:12 → 01:14 → 01:16 AM.
  * Confirmation: public/confirmations/tobias-trageiser-source.pdf
  */
-export const eurInteractiveTestTransaction = {
+export const tobiasTrageiser1819Transfer = {
   id: 'tx-import-tobias-trageiser-1819',
   type: 'transfer',
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: false,
   isTimelineUiTest: false,
@@ -160,7 +232,7 @@ export const eurInteractiveTestTransaction = {
   paymentReference: 'UMER DRAZ AFZAL',
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'TOBIAS TRAGEISER received',
-  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  senderAccountName: HISTORICAL_UMER_SENDER,
   timelineTimestamp: TOBIAS_SETUP_STAMP,
   timelineSetupTimestamp: TOBIAS_SETUP_STAMP,
   timelineFundedTimestamp: TOBIAS_FUNDED_STAMP,
@@ -225,7 +297,7 @@ export const romanSuslikov874Transfer = {
   paymentReference: 'UMER DRAZ AFZAL',
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'ROMAN SUSLIKOV received',
-  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  senderAccountName: HISTORICAL_UMER_SENDER,
   timelineTimestamp: ROMAN_SETUP_STAMP,
   timelineSetupTimestamp: ROMAN_SETUP_STAMP,
   timelineFundedTimestamp: ROMAN_FUNDED_STAMP,
@@ -348,7 +420,7 @@ export const mohamedKhechab981Transfer = {
   paymentReference: undefined,
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'MOHAMED KHECHAB received',
-  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  senderAccountName: "Isfried Knoller's",
   timelineTimestamp: MOHAMED_SETUP_STAMP,
   timelineSetupTimestamp: MOHAMED_SETUP_STAMP,
   timelineFundedTimestamp: MOHAMED_FUNDED_STAMP,
@@ -368,9 +440,9 @@ export const mohamedKhechab981Transfer = {
     ],
   },
   senderSideBankDetails: {
-    iban: authorizedReceivingEurAccount.ibanDisplay,
-    swiftBic: authorizedReceivingEurAccount.swiftBic,
-    accountHolderPrinted: sampleAccountIdentity.fullName,
+    iban: 'DE75 2309 0142 0005 6980 14',
+    swiftBic: 'GENODEF1HLU',
+    accountHolderPrinted: 'Isfried Knoller',
     note: 'Sender BANK DETAILS from 22/12/2026 confirmation',
   },
 }
@@ -655,6 +727,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === tobiasTrageiser1819Transfer.id) {
+    return tobiasTrageiser1819Transfer
   }
   if (txId === romanSuslikov874Transfer.id) {
     return romanSuslikov874Transfer

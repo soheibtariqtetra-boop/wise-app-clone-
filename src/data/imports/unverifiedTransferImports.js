@@ -10,6 +10,47 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source: 26/12/2026 confirmation screenshot (no PDF file provided).
+   * Sender Zain Ul Abideen → Tina Boznik, −2,146 EUR.
+   * Confirmation prints Zain ul Abideen on Paid out from Name.
+   * BST on December 26 flagged (UK winter is GMT).
+   */
+  'import-2612-zain-tina-2146': {
+    verified: false,
+    sourceFileName: '26/12/2026 confirmation screenshot',
+    privateStoragePath: null,
+    publicConfirmationPath: null,
+    linkedTransactionId: 'tx-import-tina-boznik-2146',
+    extracted: {
+      senderName: 'Zain Ul Abideen',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Tina Boznik',
+      amountMajor: 2146.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 26, 2026 04:35:58 BST',
+      fundedAtSource: 'December 26, 2026 04:41:25 BST',
+      paidOutAtSource: 'December 26, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2475855237',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'Zain Ul Abideen',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Zain ul Abideen',
+      recipientBankName: 'Raiffeisenbank',
+      recipientIban: 'AT03 3621 0000 0605 3110',
+      recipientBic: 'RZSTAT2G210',
+    },
+  },
+
+  /**
    * Source file: 1819.pdf
    * Local private copy: scratch/private-reference/1819_PRIVATE.pdf
    * Sender Umer Draz Afzal → Tobias Trageiser, −1,819 EUR.

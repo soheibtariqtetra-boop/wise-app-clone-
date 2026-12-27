@@ -5,12 +5,12 @@
  * AccountDetailsEURScreen03 Name, AccountBalanceEURScreen01 (via mockEurAccount),
  * GBP account Name.
  *
- * Prototype identity from 1819.pdf "Your details":
- * Umer Draz Afzal.
- * EUR receiving banking fields from 1819.pdf "Paid out from".
+ * Prototype identity from the 26/12/2026 confirmation "Your details":
+ * Zain Ul Abideen.
+ * EUR receiving banking fields from the same confirmation "Paid out from".
  *
- * Note: PDF also prints "Umar Draz Afzal" on Amount paid / Paid out from Name.
- * Shared prototype identity uses "Your details" spelling: Umer Draz Afzal.
+ * Note: confirmation also prints "Zain ul Abideen" on Paid out from Name.
+ * Shared prototype identity uses "Your details" spelling: Zain Ul Abideen.
  */
 
 import { getLoginAvatarInitial } from './authSession.js'
@@ -30,20 +30,20 @@ export function getTwoLetterInitials(fullName) {
 }
 
 /**
- * Prototype test account — Umer Draz Afzal (1819.pdf).
+ * Prototype test account — Zain Ul Abideen (26/12/2026 confirmation).
  */
 export const sampleAccountIdentity = {
   isPrototypeTestAccount: true,
-  fullName: 'Umer Draz Afzal',
+  fullName: 'Zain Ul Abideen',
   /** ProfileScreen stacked display (newline separates lines). */
-  profileName: 'UMER DRAZ\nAFZAL',
-  handle: '@UmerDrazAfzal',
+  profileName: 'ZAIN UL\nABIDEEN',
+  handle: '@ZainUlAbideen',
   // LoginScreen01 UI masking (Figma 15-asterisk pattern)
-  // Email not printed on 1819.pdf — keep last authorized login email.
+  // Email not printed on this confirmation — keep last authorized login email.
   // humairaamc26@gmail.com → h***************6@gmail.com
   email: 'humairaamc26@gmail.com',
   membershipNumber: 'P101684505',
-  /** Personal postal from 1819.pdf Your details address. */
+  /** Personal postal from 26/12/2026 confirmation Your details address. */
   personalAddressLines: [
     'Office 2587 321-323 High Road, Chadwell Health',
     'Essex, RM6 6AX',
@@ -56,8 +56,8 @@ sampleAccountIdentity.loginAvatarInitial = getLoginAvatarInitial(sampleAccountId
 
 /**
  * EUR account details for AccountDetailsEURScreen03 / EUR IBAN pill.
- * Banking identifiers from 1819.pdf "Paid out from".
- * Holder name follows selected prototype identity (Your details: Umer Draz Afzal).
+ * Banking identifiers from 26/12/2026 confirmation "Paid out from".
+ * Holder name follows selected prototype identity (Your details: Zain Ul Abideen).
  */
 export const authorizedReceivingEurAccount = {
   accountName: sampleAccountIdentity.fullName,
@@ -70,5 +70,5 @@ export const authorizedReceivingEurAccount = {
     'Essex, RM6 6AX',
     'United Kingdom',
   ],
-  sourceDocument: '1819.pdf',
+  sourceDocument: '26/12/2026 Tina Boznik confirmation',
 }
