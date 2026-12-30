@@ -10,6 +10,7 @@ import {
   EUR_FEES_MINOR,
   GBP_OPENING_MINOR,
   STATEMENT_EUR_CLOSING_MINOR,
+  DISPLAYED_EUR_CLOSING_MINOR,
   calculateEurClosingMinor,
   calculateGbpClosingMinor,
   calculateDisplayedEurMinor,
@@ -33,21 +34,22 @@ assert.equal(
 
 assert.equal(EUR_STATEMENT_SOURCE.closingBalanceMajor, 1518.43)
 assert.equal(STATEMENT_EUR_CLOSING_MINOR, 151_843)
-assert.equal(calculateDisplayedEurMinor(), 151_843, 'Displayed EUR = statement closing')
-assert.equal(formatMajorFromMinor(calculateDisplayedEurMinor()), '1,518.43')
+assert.equal(DISPLAYED_EUR_CLOSING_MINOR, 302_706)
+assert.equal(calculateDisplayedEurMinor(), 302_706, 'Displayed EUR closing')
+assert.equal(formatMajorFromMinor(calculateDisplayedEurMinor()), '3,027.06')
 
 assert.equal(GBP_OPENING_MINOR, 0, 'GBP zeroed')
 assert.equal(calculateGbpClosingMinor(), 0, 'GBP closing = 0.00')
 assert.equal(formatMajorFromMinor(calculateGbpClosingMinor()), '0.00')
 
 assert.equal(EUR_TO_GBP_RATE, 0.85)
-assert.equal(eurMinorToGbpMinor(151_843), 129_067)
-assert.equal(calculateHomeTotalGbpMinor(), 0 + 129_067)
-assert.equal(formatMajorFromMinor(calculateHomeTotalGbpMinor()), '1,290.67')
+assert.equal(eurMinorToGbpMinor(302_706), 257_300)
+assert.equal(calculateHomeTotalGbpMinor(), 0 + 257_300)
+assert.equal(formatMajorFromMinor(calculateHomeTotalGbpMinor()), '2,573.00')
 
-assert.equal(accountBalances.eur, '1,518.43')
+assert.equal(accountBalances.eur, '3,027.06')
 assert.equal(accountBalances.gbp, '0.00')
-assert.equal(accountBalances.homeTotalGbp, '1,290.67')
+assert.equal(accountBalances.homeTotalGbp, '2,573.00')
 
 console.log('verify-balances: PASS')
 console.log(JSON.stringify({

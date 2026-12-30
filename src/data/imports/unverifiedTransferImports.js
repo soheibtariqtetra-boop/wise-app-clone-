@@ -10,6 +10,48 @@
 
 export const unverifiedTransferImports = {
   /**
+   * Source file: 965.pdf
+   * Local private copy: scratch/private-reference/965_PRIVATE.pdf
+   * Sender Zahoor Ahmed → Altankhuyag Bayarsaikhan, −965 EUR.
+   * Printed transfer #2475856935 matches the number already stored for Roman Suslikov.
+   * Note: PDF prints BST on December 28 (UK winter is GMT).
+   */
+  'import-2812-zahoor-altankhuyag-965': {
+    verified: false,
+    sourceFileName: '965.pdf',
+    privateStoragePath: 'scratch/private-reference/965_PRIVATE.pdf',
+    publicConfirmationPath: 'public/confirmations/altankhuyag-bayarsaikhan-source.pdf',
+    linkedTransactionId: 'tx-import-altankhuyag-bayarsaikhan-965',
+    extracted: {
+      senderName: 'Zahoor Ahmed',
+      senderAddressLines: [
+        'Office 2587 321-323 High Road, Chadwell Health',
+        'Essex, RM6 6AX',
+        'United Kingdom',
+      ],
+      recipientName: 'Altankhuyag Bayarsaikhan',
+      amountMajor: 965.0,
+      currency: 'EUR',
+      feesMajor: 0.0,
+      createdAtSource: 'December 28, 2026 13:35:58 BST',
+      fundedAtSource: 'December 28, 2026 13:41:25 BST',
+      paidOutAtSource: 'December 28, 2026',
+      payoutClockTimeAvailable: false,
+      decemberBstDiscrepancy: true,
+      transferNumberPrinted: '#2475856935',
+      membershipNumberPrinted: 'P101684505',
+      bankingPartnerReference: 'GW26100723803737',
+      paymentReference: 'Zahoor Ahmed',
+      senderSideIban: 'BE58 9030 1491 1979',
+      senderSideBic: 'TRWIBEB1XXX',
+      paidOutFromNamePrinted: 'Zahoor Ahmed',
+      recipientBankName: 'BNP PARIBAS S.A.',
+      recipientIban: 'DE70 7603 0080 0260 0959 03',
+      recipientBic: 'CSDBDE71XXX',
+    },
+  },
+
+  /**
    * Source: 26/12/2026 confirmation screenshot (no PDF file provided).
    * Sender Zain Ul Abideen → Tina Boznik, −2,146 EUR.
    * Confirmation prints Zain ul Abideen on Paid out from Name.

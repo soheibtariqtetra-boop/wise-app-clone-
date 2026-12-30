@@ -1,13 +1,15 @@
 /**
  * Interactive EUR transfers for AccountBalanceEURScreen.
  *
- * Latest: Uwe Reiner → KONSTANTIN ILIOPOL, −1,000 EUR, 26 Dec 15:57:50.
+ * Latest: Zahoor Ahmed → ALTANKHUYAG BAYARSAIKHAN, −965 EUR, 28 Dec 13:35:58.
+ * Prior: Uwe Reiner → KONSTANTIN ILIOPOL, −1,000 EUR, 26 Dec 15:57:50.
  * Prior: Zain Ul Abideen → TINA BOZNIK, −2,146 EUR, 26 Dec 04:35:58.
  * Prior: Umer Draz Afzal → TOBIAS TRAGEISER, −1,819 EUR, 26 Dec 01:10:58.
  * Prior: Umer Draz Afzal → ROMAN SUSLIKOV, −874 EUR, 24 Dec 04:35:58.
  * Prior: Umer Draz Afzal → MATEJ SANDTNER, −1,000 EUR, 23 Dec 8:30 PM.
  * Prior: Isfried Knoller → MOHAMED KHECHAB, −981 EUR, 14:18:03.
  * Prior: Rascol Michel → Dier Karimov (380 / 447 / 450).
+ * Confirmation: public/confirmations/altankhuyag-bayarsaikhan-source.pdf
  * No confirmation PDF for Konstantin, Matej, or Mohamed.
  *
  * Prior imports (Adam 1493, Carolin 4476, Rolf 3931, Abdel 873) kept below.
@@ -132,16 +134,88 @@ const KONSTANTIN_FUNDED_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:58 PM`
 const KONSTANTIN_PAYOUT_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:58 PM`
 const KONSTANTIN_COMPLETE_STAMP = `${KONSTANTIN_DATE_LABEL} at 3:59 PM`
 
+const ALTANKHUYAG_DATE_LABEL = 'Monday, December 28'
+const ALTANKHUYAG_SETUP_STAMP = `${ALTANKHUYAG_DATE_LABEL} at 1:35 PM`
+const ALTANKHUYAG_FUNDED_STAMP = `${ALTANKHUYAG_DATE_LABEL} at 1:37 PM`
+const ALTANKHUYAG_PAYOUT_STAMP = `${ALTANKHUYAG_DATE_LABEL} at 1:39 PM`
+const ALTANKHUYAG_COMPLETE_STAMP = `${ALTANKHUYAG_DATE_LABEL} at 1:41 PM`
+
 /**
- * Latest 26/12 outgoing — −1,000 EUR to KONSTANTIN ILIOPOL at 15:57:50.
+ * Latest 28/12 outgoing — −965 EUR to ALTANKHUYAG BAYARSAIKHAN.
+ * Source clocks: created 13:35:58 BST, funded 13:41:25 BST.
+ * UI timeline: 1:35 → 1:37 → 1:39 → 1:41 PM.
+ * Confirmation: public/confirmations/altankhuyag-bayarsaikhan-source.pdf
+ * Printed transfer #2475856935 is the same number already used by ROMAN SUSLIKOV.
+ */
+export const eurInteractiveTestTransaction = {
+  id: 'tx-import-altankhuyag-bayarsaikhan-965',
+  type: 'transfer',
+  isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: false,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  importKey: 'import-2812-zahoor-altankhuyag-965',
+  isStatementImport: false,
+  title: 'ALTANKHUYAG BAYARSAIKHAN',
+  displayName: 'ALTANKHUYAG BAYARSAIKHAN',
+  fullRecipientName: 'ALTANKHUYAG BAYARSAIKHAN',
+  compactRecipientName: 'ALTANKHUYAG BAYARSAIKHAN',
+  listDisplayName: 'ALTANKHUYAG BAYARSAIKHAN',
+  titleColor: '#F3F5F1',
+  amount: '-965 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: ALTANKHUYAG_DATE_LABEL,
+  date: ALTANKHUYAG_DATE_LABEL,
+  dateStr: '2026-12-28T13:35:58+00:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -965,
+  createdAtSource: 'December 28, 2026 13:35:58 BST',
+  fundedAtSource: 'December 28, 2026 13:41:25 BST',
+  paidOutAtSource: 'December 28, 2026',
+  decemberBstDiscrepancy: true,
+  transactionNumber: '#2475856935',
+  pdfTransferReferencePrinted: '#2475856935',
+  bankingPartnerReference: 'GW26100723803737',
+  membershipNumberPrinted: 'P101684505',
+  paymentReference: 'Zahoor Ahmed',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'ALTANKHUYAG BAYARSAIKHAN received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: ALTANKHUYAG_SETUP_STAMP,
+  timelineSetupTimestamp: ALTANKHUYAG_SETUP_STAMP,
+  timelineFundedTimestamp: ALTANKHUYAG_FUNDED_STAMP,
+  timelinePayoutTimestamp: ALTANKHUYAG_PAYOUT_STAMP,
+  timelineCompletionTimestamp: ALTANKHUYAG_COMPLETE_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 965 EUR to ALTANKHUYAG BAYARSAIKHAN.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Altankhuyag Bayarsaikhan',
+    accountHolderName: 'Altankhuyag Bayarsaikhan',
+    swiftBic: 'CSDBDE71XXX',
+    iban: 'DE70 7603 0080 0260 0959 03',
+    bankNameLines: ['BNP PARIBAS S.A.'],
+  },
+  senderSideBankDetails: {
+    iban: authorizedReceivingEurAccount.ibanDisplay,
+    swiftBic: authorizedReceivingEurAccount.swiftBic,
+    accountHolderPrinted: sampleAccountIdentity.fullName,
+    note: 'Paid-out-from identifiers from 28/12/2026 confirmation',
+  },
+}
+
+/**
+ * Prior 26/12 outgoing — −1,000 EUR to KONSTANTIN ILIOPOL at 15:57:50.
  * Instant transfer timeline: 3:57 → 3:58 → 3:58 → 3:59 PM.
  * Recipient BIC NTSBDEB1XXX supplied after the first add.
  * Transfer number is a display-only 10-digit placeholder matching prior transfers.
  */
-export const eurInteractiveTestTransaction = {
+export const konstantinIliopol1000Transfer = {
   id: 'tx-uwe-konstantin-iliopol-1000',
   type: 'transfer',
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: true,
   isTimelineUiTest: false,
@@ -171,7 +245,7 @@ export const eurInteractiveTestTransaction = {
   paymentReference: undefined,
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'KONSTANTIN ILIOPOL received',
-  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  senderAccountName: "Uwe Reiner's",
   timelineTimestamp: KONSTANTIN_SETUP_STAMP,
   timelineSetupTimestamp: KONSTANTIN_SETUP_STAMP,
   timelineFundedTimestamp: KONSTANTIN_FUNDED_STAMP,
@@ -190,9 +264,9 @@ export const eurInteractiveTestTransaction = {
     ],
   },
   senderSideBankDetails: {
-    iban: authorizedReceivingEurAccount.ibanDisplay,
-    swiftBic: authorizedReceivingEurAccount.swiftBic,
-    accountHolderPrinted: sampleAccountIdentity.fullName,
+    iban: 'DE23 1209 6597 0006 1308 19',
+    swiftBic: 'GENODEF1S10',
+    accountHolderPrinted: 'Uwe Reiner',
     note: 'Sender BANK DETAILS from 26/12/2026 Uwe Reiner details',
   },
 }
@@ -799,6 +873,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === konstantinIliopol1000Transfer.id) {
+    return konstantinIliopol1000Transfer
   }
   if (txId === tinaBoznik2146Transfer.id) {
     return tinaBoznik2146Transfer

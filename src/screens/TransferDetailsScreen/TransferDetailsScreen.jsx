@@ -6,6 +6,7 @@ import imgClose  from '../../assets/transactions/shared/btn-close.png'
 import imgHelp   from '../../assets/transactions/shared/btn-help.png'
 import imgMore   from '../../assets/transactions/shared/btn-more.png'
 import imgIconUp from '../../assets/home/transactions/tx-up.png'
+import imgIconDown from '../../assets/home/transactions/tx-down.png'
 import imgGeneral from '../../assets/transactions/details/icon-general.png'
 import { getTransferConfirmationPdfPath } from '../../data/transferConfirmations'
 
@@ -216,7 +217,8 @@ function TransferDetailsScreen({ transaction, onClose }) {
 
   if (!transaction) return null;
 
-  const displayAmount = transaction.amount.replace('-', '').trim();
+  const isIncoming = transaction.type === 'incoming' || String(transaction.amount || '').startsWith('+');
+  const displayAmount = String(transaction.amount || '').replace(/[+-]/g, '').trim();
   const displayCurrency = transaction.currency || 'EUR';
   const fullAmountStr = displayAmount.includes(displayCurrency) 
     ? displayAmount 
@@ -280,9 +282,9 @@ function TransferDetailsScreen({ transaction, onClose }) {
 
         <div className="transfer-summary">
           <div className="transfer-icon">
-            <img src={imgIconUp} alt="" draggable={false} />
+            <img src={isIncoming ? imgIconDown : imgIconUp} alt="" draggable={false} />
           </div>
-          <div className="transfer-status-text">Sent</div>
+          <div className="transfer-status-text">{isIncoming ? 'Received' : 'Sent'}</div>
           <div className="transfer-amount">{fullAmountStr}</div>
           <div
             className={`transfer-recipient${fullRecipientName.length > 22 ? ' transfer-recipient--long' : ''}`}
@@ -317,6 +319,43 @@ function TransferDetailsScreen({ transaction, onClose }) {
           <div className="transfer-updates">
             <h2 className="transfer-section-title">Transfer timeline</h2>
             <div className="timeline">
+              {isIncoming ? (
+                <>
+                  <div className="timeline-item-container">
+                    <div className="timeline-item">
+                      <div className="timeline-indicator-col">
+                        <div className="timeline-icon">
+                          <CheckmarkIcon />
+                        </div>
+                        <div className="timeline-line"></div>
+                      </div>
+                      <div className="timeline-content">
+                        <div className="timeline-time">{timelineSetupTimestamp}</div>
+                        <div className="timeline-text">You received {fullAmountStr}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="timeline-item-container">
+                    <div className="timeline-item">
+                      <div className="timeline-indicator-col">
+                        <div className="timeline-icon">
+                          <CheckmarkIcon />
+                        </div>
+                      </div>
+                      <div className="timeline-content">
+                        <div className="timeline-time">{timelineCompletionTimestamp}</div>
+                        <div className="timeline-completion-title">
+                          {timelineCompletionTitle || "Your transfer's complete"}
+                        </div>
+                        <div className="timeline-text">
+                          {timelineCompletionDetail || `We added ${fullAmountStr} from ${transaction.title}.`}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+              <>
               <div className="timeline-item-container">
                 <div className="timeline-item">
                   <div className="timeline-indicator-col">
@@ -387,6 +426,8 @@ function TransferDetailsScreen({ transaction, onClose }) {
                   </div>
                 </div>
               </div>
+              </>
+              )}
             </div>
             
             <div className="transfer-actions">
@@ -408,7 +449,7 @@ function TransferDetailsScreen({ transaction, onClose }) {
               
               <div className="details-row-container">
                 <div className="details-row">
-                  <span className="details-label">You sent</span>
+                  <span className="details-label">{isIncoming ? 'You received' : 'You sent'}</span>
                   <span className="details-value">{fullAmountStr}</span>
                 </div>
                 <div className="details-row">
@@ -467,6 +508,7 @@ function TransferDetailsScreen({ transaction, onClose }) {
             )}
 
             {/* Figma TransferDetailsScreen03 download bar — reuse existing .transfer-download-btn */}
+            {!isIncoming && (
             <button
               type="button"
               className="transfer-download-btn"
@@ -476,6 +518,7 @@ function TransferDetailsScreen({ transaction, onClose }) {
             >
               Download transfer confirmation
             </button>
+            )}
           </div>
         )}
       </div>

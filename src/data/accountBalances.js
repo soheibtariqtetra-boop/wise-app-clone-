@@ -1,8 +1,12 @@
 /**
  * Account balance ledger — integer minor units (cents / pence).
  *
- * Display balances follow EUR statement (5).pdf:
- *   EUR closing 1,518.43 · GBP 0.00
+ * Display balances:
+ *   EUR closing 3,027.06 · GBP 0.00 · home total 2,573 GBP
+ *   (3,027.06 EUR × 0.85 = 2,573.00 GBP)
+ *
+ * Statement (5).pdf closing 1,518.43 remains historical source metadata
+ * and no longer drives the on-screen EUR amount.
  *
  * Documented/sample EUR ledgers remain inspectable separately;
  * they no longer drive the on-screen EUR amount.
@@ -36,10 +40,13 @@ export const GBP_FEES_MINOR = 0
 /** Fictional opening for the sample-only EUR ledger. */
 export const SAMPLE_EUR_OPENING_MINOR = 500_000
 
-/** Statement PDF closing balance (EUR major → minor). */
+/** Statement PDF closing balance (EUR major → minor). Historical source only. */
 export const STATEMENT_EUR_CLOSING_MINOR = Math.round(
   EUR_STATEMENT_SOURCE.closingBalanceMajor * 100,
 )
+
+/** On-screen EUR closing chosen so home total is 2,573 GBP at 0.85. */
+export const DISPLAYED_EUR_CLOSING_MINOR = 302_706
 
 const sampleMajors = getEurSampleLedgerMajors()
 
@@ -78,11 +85,10 @@ export function calculateSampleEurClosingMinor() {
 }
 
 /**
- * EUR amount shown in the app:
- * statement (5).pdf closing balance only.
+ * EUR amount shown in the app.
  */
 export function calculateDisplayedEurMinor() {
-  return STATEMENT_EUR_CLOSING_MINOR
+  return DISPLAYED_EUR_CLOSING_MINOR
 }
 
 export function calculateGbpClosingMinor() {

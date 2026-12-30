@@ -303,7 +303,7 @@ function App() {
     const resolved = resolveTransaction(transaction)
     setSelectedTransaction(resolved)
     
-    if (resolved.type === 'transfer') {
+    if (resolved.type === 'transfer' || resolved.opensTransferDetails) {
       window.history.pushState({ route: 'transfer', txId: resolved.id }, '', `/transfer/${resolved.id}`)
       setCurrentRoute('transfer')
     } else {

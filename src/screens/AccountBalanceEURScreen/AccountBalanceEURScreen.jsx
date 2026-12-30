@@ -8,6 +8,7 @@ import {
 } from '../../data/eurStatementImport'
 import {
   eurInteractiveTestTransaction,
+  konstantinIliopol1000Transfer,
   tinaBoznik2146Transfer,
   tobiasTrageiser1819Transfer,
   romanSuslikov874Transfer,
@@ -22,7 +23,10 @@ import {
   abdelRodriguezMarquezImportTransfer,
 } from '../../data/eurInteractiveTestTransaction'
 import { zhichaoWangImportTransfer } from '../../data/mockData'
-import { eurDec23IncomingTransactions } from '../../data/eurDec23IncomingTransactions'
+import {
+  eurDec23IncomingTransactions,
+  eurDec28Incoming965Transaction,
+} from '../../data/eurDec23IncomingTransactions'
 
 /* ── Local assets (extracted from Figma nodes 31:454 & 24:144) ── */
 import imgClose         from '../../assets/accounts/eur/btn-close.png'
@@ -71,7 +75,9 @@ function AccountBalanceEURScreen({ onClose, onSelectTransaction, onOpenDetails }
   const listTransactions = sortStatementTransactions([
     ...eurStatementTransactions,
     ...eurDec23IncomingTransactions,
+    eurDec28Incoming965Transaction,
     eurInteractiveTestTransaction,
+    konstantinIliopol1000Transfer,
     tinaBoznik2146Transfer,
     tobiasTrageiser1819Transfer,
     romanSuslikov874Transfer,
@@ -299,7 +305,9 @@ function AccountBalanceEURScreen({ onClose, onSelectTransaction, onOpenDetails }
             {listTransactions.map((tx) => {
               const iconSrc = txIconMap[tx.listIconKey] || imgTxDown
               const listName = tx.listDisplayName || tx.displayName || tx.title
-              const isInteractive = Boolean(tx.isInteractiveTest || tx.unverifiedImport)
+              const isInteractive = Boolean(
+                tx.isInteractiveTest || tx.unverifiedImport || tx.opensTransferDetails,
+              )
               const rowClass = isInteractive
                 ? 'eur-screen__tx-row'
                 : 'eur-screen__tx-row eur-screen__tx-row--readonly'
