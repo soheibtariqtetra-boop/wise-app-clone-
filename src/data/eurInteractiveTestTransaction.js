@@ -1,7 +1,8 @@
 /**
  * Interactive EUR transfers for AccountBalanceEURScreen.
  *
- * Latest: Zahoor Ahmed → ALTANKHUYAG BAYARSAIKHAN, −965 EUR, 28 Dec 13:35:58.
+ * Latest: Anaceta Alparaque → KATERYNA PISHCHIK, −950 EUR, 29 Dec 14:08.
+ * Prior: Zahoor Ahmed → ALTANKHUYAG BAYARSAIKHAN, −965 EUR, 28 Dec 13:35:58.
  * Prior: Uwe Reiner → KONSTANTIN ILIOPOL, −1,000 EUR, 26 Dec 15:57:50.
  * Prior: Zain Ul Abideen → TINA BOZNIK, −2,146 EUR, 26 Dec 04:35:58.
  * Prior: Umer Draz Afzal → TOBIAS TRAGEISER, −1,819 EUR, 26 Dec 01:10:58.
@@ -140,17 +141,88 @@ const ALTANKHUYAG_FUNDED_STAMP = `${ALTANKHUYAG_DATE_LABEL} at 1:37 PM`
 const ALTANKHUYAG_PAYOUT_STAMP = `${ALTANKHUYAG_DATE_LABEL} at 1:39 PM`
 const ALTANKHUYAG_COMPLETE_STAMP = `${ALTANKHUYAG_DATE_LABEL} at 1:41 PM`
 
+const KATERYNA_DATE_LABEL = 'Tuesday, December 29'
+const KATERYNA_SETUP_STAMP = `${KATERYNA_DATE_LABEL} at 2:08 PM`
+const KATERYNA_COMPLETE_STAMP = `${KATERYNA_DATE_LABEL} at 2:14 PM`
+
 /**
- * Latest 28/12 outgoing — −965 EUR to ALTANKHUYAG BAYARSAIKHAN.
+ * Latest 29/12 outgoing — −950 EUR to KATERYNA PISHCHIK.
+ * Source clocks: transaction 14:08, receipt generation 14:14:09 CET.
+ * UI timeline uses only those provided clocks: 2:08 → 2:08 → 2:14 → 2:14 PM.
+ * No confirmation PDF was provided.
+ * Transfer number and sender BIC are display-only random placeholders.
+ */
+export const eurInteractiveTestTransaction = {
+  id: 'tx-anaceta-kateryna-pishchik-950',
+  type: 'transfer',
+  isInteractiveTest: true,
+  isDemo: true,
+  isSimulated: true,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  isStatementImport: false,
+  title: 'KATERYNA PISHCHIK',
+  displayName: 'KATERYNA PISHCHIK',
+  fullRecipientName: 'KATERYNA PISHCHIK',
+  compactRecipientName: 'KATERYNA PISHCHIK',
+  listDisplayName: 'KATERYNA PISHCHIK',
+  titleColor: '#F3F5F1',
+  amount: '-950 EUR',
+  amountColor: '#F3F5F1',
+  listIconKey: 'up',
+  dateGroup: KATERYNA_DATE_LABEL,
+  date: KATERYNA_DATE_LABEL,
+  dateStr: '2026-12-29T14:08:00+01:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -950,
+  transactionNumber: '#2475810548',
+  pdfTransferReferencePrinted: '#2475810548',
+  createdAtSource: 'December 29, 2026 14:08',
+  fundedAtSource: 'December 29, 2026 14:08',
+  paidOutAtSource: 'December 29, 2026',
+  bookingDateSource: 'December 29, 2026',
+  receiptGeneratedAtSource: 'December 29, 2026 14:14:09 CET',
+  transferTypeSource: 'Instant Bank Transfer (Echtzeit-Überweisung)',
+  paymentReference: 'DATUM 29.12.2026, 14.08 UHR',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'KATERYNA PISHCHIK received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: KATERYNA_SETUP_STAMP,
+  timelineSetupTimestamp: KATERYNA_SETUP_STAMP,
+  timelineFundedTimestamp: KATERYNA_SETUP_STAMP,
+  timelinePayoutTimestamp: KATERYNA_COMPLETE_STAMP,
+  timelineCompletionTimestamp: KATERYNA_COMPLETE_STAMP,
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 950 EUR to KATERYNA PISHCHIK.',
+  recipientBankDetails: {
+    bankDetailsHeadingName: 'Kateryna Pishchik',
+    accountHolderName: 'Kateryna Pishchik',
+    swiftBic: 'NTSBDEB1XXX',
+    iban: 'DE51 1001 1001 2392 3631 49',
+    bankNameLines: ['N26 Bank'],
+  },
+  senderSideBankDetails: {
+    iban: authorizedReceivingEurAccount.ibanDisplay,
+    swiftBic: authorizedReceivingEurAccount.swiftBic,
+    accountHolderPrinted: sampleAccountIdentity.fullName,
+    bankName: 'Sparkasse',
+    accountType: 'Giro Classic',
+    note: 'Sender BANK DETAILS from 29/12/2026 sender details; BIC is a display-only random placeholder',
+  },
+}
+
+/**
+ * Prior 28/12 outgoing — −965 EUR to ALTANKHUYAG BAYARSAIKHAN.
  * Source clocks: created 13:35:58 BST, funded 13:41:25 BST.
  * UI timeline: 1:35 → 1:37 → 1:39 → 1:41 PM.
  * Confirmation: public/confirmations/altankhuyag-bayarsaikhan-source.pdf
  * Printed transfer #2475856935 is the same number already used by ROMAN SUSLIKOV.
  */
-export const eurInteractiveTestTransaction = {
+export const altankhuyagBayarsaikhan965Transfer = {
   id: 'tx-import-altankhuyag-bayarsaikhan-965',
   type: 'transfer',
-  isInteractiveTest: true,
+  isInteractiveTest: false,
   isDemo: true,
   isSimulated: false,
   isTimelineUiTest: false,
@@ -183,7 +255,7 @@ export const eurInteractiveTestTransaction = {
   paymentReference: 'Zahoor Ahmed',
   feesLabel: '0.00 EUR',
   recipientReceivedLabel: 'ALTANKHUYAG BAYARSAIKHAN received',
-  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  senderAccountName: "Zahoor Ahmed's",
   timelineTimestamp: ALTANKHUYAG_SETUP_STAMP,
   timelineSetupTimestamp: ALTANKHUYAG_SETUP_STAMP,
   timelineFundedTimestamp: ALTANKHUYAG_FUNDED_STAMP,
@@ -199,9 +271,9 @@ export const eurInteractiveTestTransaction = {
     bankNameLines: ['BNP PARIBAS S.A.'],
   },
   senderSideBankDetails: {
-    iban: authorizedReceivingEurAccount.ibanDisplay,
-    swiftBic: authorizedReceivingEurAccount.swiftBic,
-    accountHolderPrinted: sampleAccountIdentity.fullName,
+    iban: 'BE58 9030 1491 1979',
+    swiftBic: 'TRWIBEB1XXX',
+    accountHolderPrinted: 'Zahoor Ahmed',
     note: 'Paid-out-from identifiers from 28/12/2026 confirmation',
   },
 }
@@ -873,6 +945,9 @@ export const abdelRodriguezMarquezImportTransfer = {
 export function findEurInteractiveTestTransaction(txId) {
   if (txId === eurInteractiveTestTransaction.id) {
     return eurInteractiveTestTransaction
+  }
+  if (txId === altankhuyagBayarsaikhan965Transfer.id) {
+    return altankhuyagBayarsaikhan965Transfer
   }
   if (txId === konstantinIliopol1000Transfer.id) {
     return konstantinIliopol1000Transfer

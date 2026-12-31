@@ -1,0 +1,123 @@
+/**
+ * Simulated EUR rows for 30–31 December 2026.
+ * Names, amounts, clocks, and transfer numbers are display-only random values.
+ * Not posted to the displayed EUR closing balance.
+ */
+
+import { sampleAccountIdentity } from './sampleAccountIdentity.js'
+
+const TITLE_COLOR = '#F3F5F1'
+const OUT_AMOUNT_COLOR = '#F3F5F1'
+const IN_AMOUNT_COLOR = '#9FE870'
+
+export const lukasKeller314Transfer = {
+  id: 'tx-random-lukas-keller-314',
+  type: 'transfer',
+  isInteractiveTest: false,
+  isDemo: true,
+  isSimulated: true,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  isStatementImport: false,
+  title: 'LUKAS KELLER',
+  displayName: 'LUKAS KELLER',
+  fullRecipientName: 'LUKAS KELLER',
+  compactRecipientName: 'LUKAS KELLER',
+  listDisplayName: 'LUKAS KELLER',
+  titleColor: TITLE_COLOR,
+  amount: '-314 EUR',
+  amountColor: OUT_AMOUNT_COLOR,
+  listIconKey: 'up',
+  dateGroup: 'Thursday, December 31',
+  date: 'Thursday, December 31',
+  dateStr: '2026-12-31T18:42:00+01:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -314,
+  transactionNumber: '#2475576059',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'LUKAS KELLER received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: 'Thursday, December 31 at 6:42 PM',
+  timelineSetupTimestamp: 'Thursday, December 31 at 6:42 PM',
+  timelineFundedTimestamp: 'Thursday, December 31 at 6:42 PM',
+  timelinePayoutTimestamp: 'Thursday, December 31 at 6:42 PM',
+  timelineCompletionTimestamp: 'Thursday, December 31 at 6:42 PM',
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 314 EUR to LUKAS KELLER.',
+}
+
+export const miaKruger116Incoming = {
+  id: 'tx-random-mia-kruger-116',
+  type: 'incoming',
+  isDemo: true,
+  isSimulated: true,
+  isStatementImport: false,
+  opensTransferDetails: true,
+  title: 'MIA KRUGER',
+  displayName: 'MIA KRUGER',
+  fullRecipientName: 'MIA KRUGER',
+  compactRecipientName: 'MIA KRUGER',
+  listDisplayName: 'MIA KRUGER',
+  titleColor: TITLE_COLOR,
+  amount: '+116 EUR',
+  amountColor: IN_AMOUNT_COLOR,
+  listIconKey: 'down',
+  dateGroup: 'Thursday, December 31',
+  date: 'Thursday, December 31',
+  dateStr: '2026-12-31T11:08:00+01:00',
+  currency: 'EUR',
+  sourceOrder: 1,
+  signedAmountMajor: 116,
+  transactionNumber: '#2475028552',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: `${sampleAccountIdentity.fullName} received`,
+  timelineTimestamp: 'Thursday, December 31 at 11:08 AM',
+  timelineSetupTimestamp: 'Thursday, December 31 at 11:08 AM',
+  timelineCompletionTimestamp: 'Thursday, December 31 at 11:08 AM',
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We added 116 EUR from MIA KRUGER.',
+}
+
+export const felixKruger350Transfer = {
+  id: 'tx-random-felix-kruger-350',
+  type: 'transfer',
+  isInteractiveTest: false,
+  isDemo: true,
+  isSimulated: true,
+  isTimelineUiTest: false,
+  unverifiedImport: true,
+  isStatementImport: false,
+  title: 'FELIX KRUGER',
+  displayName: 'FELIX KRUGER',
+  fullRecipientName: 'FELIX KRUGER',
+  compactRecipientName: 'FELIX KRUGER',
+  listDisplayName: 'FELIX KRUGER',
+  titleColor: TITLE_COLOR,
+  amount: '-350 EUR',
+  amountColor: OUT_AMOUNT_COLOR,
+  listIconKey: 'up',
+  dateGroup: 'Wednesday, December 30',
+  date: 'Wednesday, December 30',
+  dateStr: '2026-12-30T15:27:00+01:00',
+  currency: 'EUR',
+  sourceOrder: 0,
+  signedAmountMajor: -350,
+  transactionNumber: '#2475117919',
+  feesLabel: '0.00 EUR',
+  recipientReceivedLabel: 'FELIX KRUGER received',
+  senderAccountName: `${sampleAccountIdentity.fullName}'s`,
+  timelineTimestamp: 'Wednesday, December 30 at 3:27 PM',
+  timelineSetupTimestamp: 'Wednesday, December 30 at 3:27 PM',
+  timelineFundedTimestamp: 'Wednesday, December 30 at 3:27 PM',
+  timelinePayoutTimestamp: 'Wednesday, December 30 at 3:27 PM',
+  timelineCompletionTimestamp: 'Wednesday, December 30 at 3:27 PM',
+  timelineCompletionTitle: "Your transfer's complete",
+  timelineCompletionDetail: 'We sent 350 EUR to FELIX KRUGER.',
+}
+
+export const eurDec30to31RandomTransactions = [
+  lukasKeller314Transfer,
+  miaKruger116Incoming,
+  felixKruger350Transfer,
+]

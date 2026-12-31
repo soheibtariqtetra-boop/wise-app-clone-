@@ -14,7 +14,8 @@ import {
   authorizedReceivingEurAccount,
 } from './sampleAccountIdentity.js'
 import {
-  eurInteractiveTestTransaction as altankhuyagBayarsaikhan965Transfer,
+  eurInteractiveTestTransaction as katerynaPishchik950Transfer,
+  altankhuyagBayarsaikhan965Transfer,
   konstantinIliopol1000Transfer,
   tinaBoznik2146Transfer,
   tobiasTrageiser1819Transfer,
@@ -33,6 +34,11 @@ import {
   eurDec23IncomingTransactions,
   eurDec28Incoming965Transaction,
 } from './eurDec23IncomingTransactions.js'
+import {
+  lukasKeller314Transfer,
+  miaKruger116Incoming,
+  felixKruger350Transfer,
+} from './eurDec30to31RandomTransactions.js'
 
 export { sampleAccountIdentity, authorizedReceivingEurAccount } from './sampleAccountIdentity.js'
 
@@ -449,6 +455,25 @@ export const horizonBusinessOutgoing = {
 
 // Full transaction history grouped by date
 export const mockFullTransactions = [
+  {
+    "dateGroup": "Thursday, December 31",
+    "transactions": [
+      lukasKeller314Transfer,
+      miaKruger116Incoming
+    ]
+  },
+  {
+    "dateGroup": "Wednesday, December 30",
+    "transactions": [
+      felixKruger350Transfer
+    ]
+  },
+  {
+    "dateGroup": "Tuesday, December 29",
+    "transactions": [
+      katerynaPishchik950Transfer
+    ]
+  },
   {
     "dateGroup": "Monday, December 28",
     "transactions": [

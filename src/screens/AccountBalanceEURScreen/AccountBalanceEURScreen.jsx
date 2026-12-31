@@ -8,6 +8,7 @@ import {
 } from '../../data/eurStatementImport'
 import {
   eurInteractiveTestTransaction,
+  altankhuyagBayarsaikhan965Transfer,
   konstantinIliopol1000Transfer,
   tinaBoznik2146Transfer,
   tobiasTrageiser1819Transfer,
@@ -27,6 +28,7 @@ import {
   eurDec23IncomingTransactions,
   eurDec28Incoming965Transaction,
 } from '../../data/eurDec23IncomingTransactions'
+import { eurDec30to31RandomTransactions } from '../../data/eurDec30to31RandomTransactions'
 
 /* ── Local assets (extracted from Figma nodes 31:454 & 24:144) ── */
 import imgClose         from '../../assets/accounts/eur/btn-close.png'
@@ -76,7 +78,9 @@ function AccountBalanceEURScreen({ onClose, onSelectTransaction, onOpenDetails }
     ...eurStatementTransactions,
     ...eurDec23IncomingTransactions,
     eurDec28Incoming965Transaction,
+    ...eurDec30to31RandomTransactions,
     eurInteractiveTestTransaction,
+    altankhuyagBayarsaikhan965Transfer,
     konstantinIliopol1000Transfer,
     tinaBoznik2146Transfer,
     tobiasTrageiser1819Transfer,
