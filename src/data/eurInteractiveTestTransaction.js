@@ -200,7 +200,10 @@ export const eurInteractiveTestTransaction = {
     accountHolderName: 'Kateryna Pishchik',
     swiftBic: 'NTSBDEB1XXX',
     iban: 'DE51 1001 1001 2392 3631 49',
-    bankNameLines: ['N26 Bank'],
+    bankNameLines: [
+      'VOLTAIRESTRASSE 8, BERLIN, GERMANY',
+      'N26 BANK SE',
+    ],
   },
   senderSideBankDetails: {
     iban: authorizedReceivingEurAccount.ibanDisplay,
